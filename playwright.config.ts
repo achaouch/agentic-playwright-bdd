@@ -44,27 +44,37 @@ export default defineConfig({
       testMatch: /.*\.spec\.ts$/,
     },
     {
+      // Authenticates the shared demo accounts once, through the API (see tests/setup).
+      name: 'setup',
+      testDir: './tests/setup',
+      testMatch: /.*\.setup\.ts$/,
+    },
+    {
       name: 'api',
       grep: API_TAG,
     },
     {
       name: 'chromium',
       grepInvert: API_TAG,
+      dependencies: ['setup'],
       use: { ...devices['Desktop Chrome'] },
     },
     {
       name: 'firefox',
       grepInvert: API_TAG,
+      dependencies: ['setup'],
       use: { ...devices['Desktop Firefox'] },
     },
     {
       name: 'webkit',
       grepInvert: API_TAG,
+      dependencies: ['setup'],
       use: { ...devices['Desktop Safari'] },
     },
     {
       name: 'mobile-chrome',
       grepInvert: API_TAG,
+      dependencies: ['setup'],
       use: { ...devices['Pixel 7'] },
     },
   ],

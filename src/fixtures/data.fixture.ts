@@ -1,9 +1,23 @@
+import type { ToolshopApi } from '@api/ToolshopApi';
 import { buildCustomer, type CustomerData } from '@data/factories/user.factory';
 import { apiTest } from './api.fixture';
 import { ScenarioContext } from './ScenarioContext';
 
 export interface RegisteredCustomer extends CustomerData {
   readonly id: string;
+}
+
+/**
+ * Registers a brand-new customer through the API.
+ * The public demo exposes no self-service account deletion; its database is reset
+ * periodically and emails are unique, so leftover accounts are harmless.
+ */
+export async function registerNewCustomer(
+  api: ToolshopApi,
+  customer: CustomerData = buildCustomer(),
+): Promise<RegisteredCustomer> {
+  const { id } = await (await api.users.register(customer)).data(201);
+  return { ...customer, id };
 }
 
 export interface DataFixtures {
@@ -21,10 +35,6 @@ export const dataTest = apiTest.extend<DataFixtures>({
     await use(new ScenarioContext());
   },
   registeredCustomer: async ({ api }, use) => {
-    const customer = buildCustomer();
-    const { id } = await (await api.users.register(customer)).data(201);
-    // The public demo exposes no self-service account deletion; its database is reset
-    // periodically, and emails are unique, so leftover accounts are harmless.
-    await use({ ...customer, id });
+    await use(await registerNewCustomer(api));
   },
 });

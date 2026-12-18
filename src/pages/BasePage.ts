@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { Header } from '@components/Header';
 import { Toast } from '@components/Toast';
 
@@ -17,10 +17,13 @@ export abstract class BasePage {
   readonly header: Header;
   /** Notifications raised by user actions. */
   readonly toast: Toast;
+  /** Main heading of pages that declare one (`data-test="page-title"`). */
+  readonly heading: Locator;
 
   constructor(protected readonly page: Page) {
     this.header = new Header(page);
     this.toast = new Toast(page);
+    this.heading = page.getByTestId('page-title');
   }
 
   /** Navigates to the page and waits until it is ready for interaction. */
