@@ -1,0 +1,62 @@
+{
+  "name": "agentic-playwright-bdd",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Production-grade BDD test automation framework for the Toolshop demo e-commerce app, built with Playwright, playwright-bdd and Playwright Test Agents.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "bddgen": "bddgen",
+    "test": "bddgen && playwright test",
+    "test:smoke": "bddgen && playwright test --grep @smoke",
+    "test:regression": "bddgen && playwright test --grep @regression",
+    "test:critical": "bddgen && playwright test --grep @critical",
+    "test:e2e": "bddgen && playwright test --grep @e2e",
+    "test:api": "bddgen && playwright test --project=api",
+    "test:a11y": "bddgen && playwright test --grep @a11y",
+    "test:chromium": "bddgen && playwright test --project=chromium",
+    "test:ui": "bddgen && playwright test --ui",
+    "test:headed": "bddgen && playwright test --project=chromium --headed",
+    "report": "playwright show-report",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run format:check && npm run typecheck && bddgen"
+  },
+  "keywords": [
+    "playwright",
+    "bdd",
+    "gherkin",
+    "test-automation",
+    "qa",
+    "typescript"
+  ],
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@commitlint/types": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "jiti": "^2.7.0",
+    "lint-staged": "^17.7.0",
+    "playwright-bdd": "^10.0.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "zod": "^4.6.7"
+  }
+}

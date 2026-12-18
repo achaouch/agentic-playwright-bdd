@@ -1,0 +1,65 @@
+import { defineConfig, devices } from '@playwright/test';
+import { defineBddConfig } from 'playwright-bdd';
+import { config } from './src/config/env';
+
+/**
+ * Gherkin features are compiled by `bddgen` into Playwright specs under `.features-gen/`.
+ * All projects below share this generated test directory and are routed by tags.
+ */
+const bddTestDir = defineBddConfig({
+  features: 'features/**/*.feature',
+  steps: ['src/steps/**/*.ts', 'src/fixtures/**/*.ts'],
+  featuresRoot: 'features',
+  missingSteps: 'fail-on-gen',
+});
+
+/** API scenarios need no browser: run them once, not once per browser. */
+const API_TAG = /@api(\s|$)/;
+
+export default defineConfig({
+  testDir: bddTestDir,
+  fullyParallel: true,
+  forbidOnly: config.isCI,
+  retries: config.isCI ? 2 : 0,
+  ...(config.isCI && { workers: 2 }),
+  timeout: 30_000,
+  expect: { timeout: 7_000 },
+  reporter: config.isCI
+    ? [['list'], ['blob'], ['github'], ['html', { open: 'never' }]]
+    : [['list'], ['html', { open: 'never' }]],
+  use: {
+    baseURL: config.baseUrl,
+    testIdAttribute: 'data-test',
+    trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    actionTimeout: 10_000,
+    navigationTimeout: 20_000,
+  },
+  projects: [
+    {
+      name: 'api',
+      grep: API_TAG,
+    },
+    {
+      name: 'chromium',
+      grepInvert: API_TAG,
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'firefox',
+      grepInvert: API_TAG,
+      use: { ...devices['Desktop Firefox'] },
+    },
+    {
+      name: 'webkit',
+      grepInvert: API_TAG,
+      use: { ...devices['Desktop Safari'] },
+    },
+    {
+      name: 'mobile-chrome',
+      grepInvert: API_TAG,
+      use: { ...devices['Pixel 7'] },
+    },
+  ],
+});
