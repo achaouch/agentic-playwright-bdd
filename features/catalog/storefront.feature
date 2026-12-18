@@ -5,6 +5,7 @@ Feature: Storefront availability
   So that I can start browsing tools
 
   @smoke
-  Scenario: Shopper sees the product catalog on the home page
+  Scenario: Anonymous shopper sees the product catalog on the home page
     Given the shopper opens the storefront
-    Then the product catalog is displayed
+    Then the product catalog is displayed with names and prices
+    And the shopper is offered to sign in

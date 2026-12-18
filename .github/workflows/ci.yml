@@ -25,7 +25,7 @@ env:
 
 jobs:
   quality:
-    name: Lint · Format · Typecheck · bddgen
+    name: Lint · Format · Typecheck · bddgen · Unit
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -43,6 +43,8 @@ jobs:
         run: npm run typecheck
       - name: Generate BDD specs (fails on missing steps)
         run: npx bddgen
+      - name: Framework self-tests
+        run: npm run test:unit
 
   tests:
     name: Smoke + API tests

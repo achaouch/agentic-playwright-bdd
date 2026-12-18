@@ -17,6 +17,7 @@
     "test:critical": "bddgen && playwright test --grep @critical",
     "test:e2e": "bddgen && playwright test --grep @e2e",
     "test:api": "bddgen && playwright test --project=api",
+    "test:unit": "playwright test --project=unit",
     "test:a11y": "bddgen && playwright test --grep @a11y",
     "test:chromium": "bddgen && playwright test --project=chromium",
     "test:ui": "bddgen && playwright test --ui",

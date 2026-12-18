@@ -1,0 +1,59 @@
+import { z } from 'zod';
+import { IdSchema, paginated } from './common.schema';
+
+export const BrandSchema = z.object({
+  id: IdSchema,
+  name: z.string().min(1),
+  slug: z.string().min(1).optional(),
+});
+
+export const CategorySchema = z.object({
+  id: IdSchema,
+  name: z.string().min(1),
+  slug: z.string().min(1),
+  parent_id: IdSchema.nullable(),
+});
+
+/** Recursive category tree returned by `GET /categories/tree`. */
+export const CategoryNodeSchema = CategorySchema.extend({
+  get sub_categories(): z.ZodArray<typeof CategoryNodeSchema> {
+    return z.array(CategoryNodeSchema);
+  },
+});
+
+export const CategoryTreeSchema = z.array(CategoryNodeSchema);
+
+export const ProductImageSchema = z.object({
+  id: IdSchema,
+  file_name: z.string().min(1),
+  title: z.string(),
+});
+
+/** Fields shared by every product representation (list, detail, cart line). */
+export const ProductSummarySchema = z.object({
+  id: IdSchema,
+  name: z.string().min(1),
+  price: z.number().positive(),
+  is_location_offer: z.boolean(),
+  is_rental: z.boolean(),
+  in_stock: z.boolean(),
+  is_eco_friendly: z.boolean(),
+  co2_rating: z.enum(['A', 'B', 'C', 'D', 'E']),
+});
+
+export const ProductSchema = ProductSummarySchema.extend({
+  description: z.string(),
+  product_image: ProductImageSchema,
+  // The list endpoint embeds the category without `parent_id`; the detail endpoint includes it.
+  category: CategorySchema.extend({ parent_id: IdSchema.nullable().optional() }),
+  brand: BrandSchema,
+});
+
+export const ProductPageSchema = paginated(ProductSchema);
+
+export type Brand = z.infer<typeof BrandSchema>;
+export type Category = z.infer<typeof CategorySchema>;
+export type CategoryNode = z.infer<typeof CategoryNodeSchema>;
+export type ProductSummary = z.infer<typeof ProductSummarySchema>;
+export type Product = z.infer<typeof ProductSchema>;
+export type ProductPage = z.infer<typeof ProductPageSchema>;

@@ -38,6 +38,12 @@ export default defineConfig({
   },
   projects: [
     {
+      // Framework self-tests (config, factories, utils): plain Playwright tests, no browser.
+      name: 'unit',
+      testDir: './tests/unit',
+      testMatch: /.*\.spec\.ts$/,
+    },
+    {
       name: 'api',
       grep: API_TAG,
     },

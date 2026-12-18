@@ -16,6 +16,7 @@ const EnvSchema = z.object({
   BASE_URL: z.url().optional(),
   API_URL: z.url().optional(),
   CI: booleanFromString.default(false),
+  FAKER_SEED: z.coerce.number().int().nonnegative().optional(),
   CUSTOMER_EMAIL: optionalEmail,
   CUSTOMER_PASSWORD: optionalSecret,
   CUSTOMER2_EMAIL: optionalEmail,
@@ -39,6 +40,8 @@ export interface TestConfig {
   readonly baseUrl: string;
   readonly apiUrl: string;
   readonly isCI: boolean;
+  /** Fixed seed to reproduce generated test data; random when undefined. */
+  readonly fakerSeed: number | undefined;
   /**
    * Returns the credentials of a test account, read from the environment.
    * Throws with an actionable message when they are missing, so a misconfigured
@@ -47,7 +50,7 @@ export interface TestConfig {
   credentials(role: UserRole): Credentials;
 }
 
-function parseEnv(source: NodeJS.ProcessEnv): RawEnv {
+function parseEnv(source: Readonly<Record<string, string | undefined>>): RawEnv {
   // `KEY=` in a .env file yields an empty string: treat it as "not set".
   const defined = Object.fromEntries(Object.entries(source).filter(([, value]) => value !== ''));
   const result = EnvSchema.safeParse(defined);
@@ -71,6 +74,7 @@ function buildConfig(raw: RawEnv): TestConfig {
     baseUrl: raw.BASE_URL ?? target.baseUrl,
     apiUrl: raw.API_URL ?? target.apiUrl,
     isCI: raw.CI,
+    fakerSeed: raw.FAKER_SEED,
     credentials(role: UserRole): Credentials {
       const { email, password } = accounts[role];
       if (!email || !password) {
@@ -85,5 +89,13 @@ function buildConfig(raw: RawEnv): TestConfig {
   });
 }
 
+/**
+ * Builds a validated configuration from a set of environment variables.
+ * Exposed for unit tests; runtime code should use {@link config}.
+ */
+export function loadConfig(source: Readonly<Record<string, string | undefined>>): TestConfig {
+  return buildConfig(parseEnv(source));
+}
+
 /** Validated, immutable test configuration. Single source of truth for URLs and accounts. */
-export const config: TestConfig = buildConfig(parseEnv(process.env));
+export const config: TestConfig = loadConfig(process.env);
