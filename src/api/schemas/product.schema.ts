@@ -44,8 +44,12 @@ export const ProductSummarySchema = z.object({
 export const ProductSchema = ProductSummarySchema.extend({
   description: z.string(),
   product_image: ProductImageSchema,
-  // The list endpoint embeds the category without `parent_id`; the detail endpoint includes it.
-  category: CategorySchema.extend({ parent_id: IdSchema.nullable().optional() }),
+  // Embedded category: the detail endpoint returns id/name/slug/parent_id, the list
+  // endpoint omits parent_id and the search endpoint omits slug as well.
+  category: CategorySchema.pick({ id: true, name: true }).extend({
+    slug: z.string().min(1).optional(),
+    parent_id: IdSchema.nullable().optional(),
+  }),
   brand: BrandSchema,
 });
 

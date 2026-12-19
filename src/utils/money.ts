@@ -16,3 +16,8 @@ export function parseMoney(text: string): number {
 export function roundToCents(amount: number): number {
   return Math.round((amount + Number.EPSILON) * 100) / 100;
 }
+
+/** Formats an amount the way the shop displays it, e.g. `42.5` → `$42.50`. */
+export function formatMoney(amount: number): string {
+  return `$${roundToCents(amount).toFixed(2)}`;
+}

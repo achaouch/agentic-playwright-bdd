@@ -1,6 +1,5 @@
-import type { Locator, Request } from '@playwright/test';
+import type { Locator, Page, Request } from '@playwright/test';
 import type { Address } from '@data/factories/address.factory';
-import { BaseComponent } from './BaseComponent';
 
 const isPostcodeLookup = (url: string): boolean => url.includes('/postcode-lookup');
 
@@ -9,10 +8,10 @@ const isPostcodeLookup = (url: string): boolean => url.includes('/postcode-looku
  *
  * Once country, postcode and house number are set, the app looks the address up
  * (`GET /postcode-lookup`, debounced, currently fired twice) and overwrites street, city
- * and state with the result. To stay deterministic the form waits until every lookup it
- * triggered has completed, and only then types street, city and state.
+ * and state with the result. To stay deterministic the form waits until every lookup has
+ * completed before typing street, city and state, or before reading the fields.
  */
-export class AddressForm extends BaseComponent {
+export class AddressForm {
   private readonly country: Locator;
   private readonly postalCode: Locator;
   private readonly houseNumber: Locator;
@@ -20,20 +19,26 @@ export class AddressForm extends BaseComponent {
   private readonly city: Locator;
   private readonly state: Locator;
 
-  constructor(root: Locator) {
-    super(root);
-    this.country = root.getByTestId('country');
-    this.postalCode = root.getByTestId('postal_code');
-    this.houseNumber = root.getByTestId('house_number');
-    this.street = root.getByTestId('street');
-    this.city = root.getByTestId('city');
-    this.state = root.getByTestId('state');
+  /**
+   * @param page page hosting the form (lookups are observed on its network traffic)
+   * @param scope element containing the fields; the whole page when they are unambiguous
+   */
+  constructor(
+    private readonly page: Page,
+    scope: Page | Locator = page,
+  ) {
+    this.country = scope.getByTestId('country');
+    this.postalCode = scope.getByTestId('postal_code');
+    this.houseNumber = scope.getByTestId('house_number');
+    this.street = scope.getByTestId('street');
+    this.city = scope.getByTestId('city');
+    this.state = scope.getByTestId('state');
   }
 
   /** Fills every address field with the given values. */
   async fill(address: Address): Promise<void> {
     await this.country.selectOption(address.country);
-    await this.whileTrackingLookups(async () => {
+    await this.afterAutocomplete(async () => {
       await this.houseNumber.fill(address.house_number);
       await this.postalCode.fill(address.postal_code);
     });
@@ -43,10 +48,38 @@ export class AddressForm extends BaseComponent {
   }
 
   /**
-   * Runs `action`, waits for the postcode lookup it triggers, then for every other lookup
-   * issued meanwhile, so no late response can overwrite fields typed afterwards.
+   * Completes street, city and state where they are empty (e.g. the lookup found no
+   * state), keeping whatever the form already shows elsewhere.
    */
-  private async whileTrackingLookups(action: () => Promise<void>): Promise<void> {
+  async completeMissing(address: Address): Promise<void> {
+    for (const [field, value] of [
+      [this.street, address.street],
+      [this.city, address.city],
+      [this.state, address.state],
+    ] as const) {
+      if ((await field.inputValue()) === '') await field.fill(value);
+    }
+  }
+
+  /** Current values of the fields, as the customer sees them. */
+  async values(): Promise<Address> {
+    await this.street.waitFor();
+    return {
+      country: await this.country.inputValue(),
+      postal_code: await this.postalCode.inputValue(),
+      house_number: await this.houseNumber.inputValue(),
+      street: await this.street.inputValue(),
+      city: await this.city.inputValue(),
+      state: await this.state.inputValue(),
+    };
+  }
+
+  /**
+   * Runs an action that triggers the address autocompletion (typing a postcode, or
+   * opening a page that pre-fills a saved address), then waits for the first lookup and
+   * every other lookup issued meanwhile, so no late response overwrites the fields.
+   */
+  async afterAutocomplete(action: () => Promise<void>): Promise<void> {
     const issued: Request[] = [];
     const track = (request: Request): void => {
       if (isPostcodeLookup(request.url())) issued.push(request);

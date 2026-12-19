@@ -1,4 +1,6 @@
 import { config } from '@config/env';
+import type { User } from '@api/schemas';
+import type { Address } from '@data/factories/address.factory';
 import { ToolshopApi } from '@api/ToolshopApi';
 import { storageStateFor, type StorageState } from './auth/authState';
 import { personaFromTags, type Persona } from './auth/personas';
@@ -18,7 +20,18 @@ export interface Session {
   readonly actor: Actor;
   readonly token: string;
   readonly storageState: StorageState;
+  /** Address saved in the account profile (empty strings for missing parts). */
+  readonly savedAddress: Address;
 }
+
+const toAddress = ({ address }: User): Address => ({
+  street: address.street ?? '',
+  house_number: address.house_number ?? '',
+  city: address.city ?? '',
+  state: address.state ?? '',
+  country: address.country ?? '',
+  postal_code: address.postal_code ?? '',
+});
 
 export interface AuthFixtures {
   /**
@@ -66,6 +79,7 @@ export const authTest = dataTest.extend<AuthFixtures, AuthWorkerFixtures>({
       persona,
       token,
       storageState: storageStateFor(token),
+      savedAddress: toAddress(profile),
       actor: {
         fullName: `${profile.first_name} ${profile.last_name}`,
         email: profile.email,

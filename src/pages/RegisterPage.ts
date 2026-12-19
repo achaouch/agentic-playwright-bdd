@@ -29,7 +29,7 @@ export class RegisterPage extends BasePage {
     this.submitButton = form.getByTestId('register-submit');
     // Form-level error (e.g. duplicate email) and per-field validation errors.
     this.errorMessages = form.getByTestId(/-error$/);
-    this.address = new AddressForm(form);
+    this.address = new AddressForm(page, form);
   }
 
   protected override async waitUntilReady(): Promise<void> {

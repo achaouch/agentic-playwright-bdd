@@ -4,9 +4,11 @@ Defects found by this suite in the application under test. A scenario affected b
 known defect is tagged `@fixme` (reported as _fixme_, not silently skipped) and points here.
 When the defect is fixed, remove the tag: the scenario must then pass unchanged.
 
-| ID                                                   | Area         | Status | Scenario                                                         |
-| ---------------------------------------------------- | ------------ | ------ | ---------------------------------------------------------------- |
-| [KI-001](#ki-001--house-number-lost-at-registration) | Registration | Open   | `features/auth/registration.feature` — address stored completely |
+| ID                                                                           | Area         | Status | Scenario                                                         |
+| ---------------------------------------------------------------------------- | ------------ | ------ | ---------------------------------------------------------------- |
+| [KI-001](#ki-001--house-number-lost-at-registration)                         | Registration | Open   | `features/auth/registration.feature` — address stored completely |
+| [KI-002](#ki-002--cart-remove-control-has-no-accessible-name)                | Cart / a11y  | Open   | Worked around in `src/components/CartLine.ts`                    |
+| [KI-003](#ki-003--embedded-category-shape-differs-between-product-endpoints) | API contract | Open   | Tolerated in `src/api/schemas/product.schema.ts`                 |
 
 ---
 
@@ -39,3 +41,40 @@ contains no `house_number` key, although the API accepts and stores it when prov
 +   "house_number": null,
     "city": "Vickychester",
 ```
+
+---
+
+## KI-002 — Cart "remove" control has no accessible name
+
+- **Found:** 2026-12-19, while modelling the cart (`CartLine` component)
+- **Severity:** Major for accessibility (WCAG 2.2 — 4.1.2 Name, Role, Value)
+- **GitHub issue:** _to be opened when the repository is published_
+
+The control removing a cart line is an `<a class="btn btn-danger">` with no `href`, no text,
+no `aria-label` and no `data-test`. Assistive technologies announce nothing (no role, no
+name), and keyboard users cannot reach it (an anchor without `href` is not focusable).
+
+**Impact on the suite:** it is the only element targeted with a CSS selector, an explicit,
+commented exception to the locator policy. Expected fix: a `<button>` with
+`aria-label="Remove <product>"` (and a `data-test`), after which the locator becomes
+`getByRole('button', { name: /remove/i })`.
+
+---
+
+## KI-003 — Embedded category shape differs between product endpoints
+
+- **Found:** 2026-12-19, by the zod contract validation of the catalog oracle
+- **Severity:** Minor — API consistency / contract
+- **GitHub issue:** _to be opened when the repository is published_
+
+The same product embeds its `category` differently depending on the endpoint:
+
+| Endpoint                  | `id` | `name` | `slug` | `parent_id` |
+| ------------------------- | :--: | :----: | :----: | :---------: |
+| `GET /products/{id}`      |  ✓   |   ✓    |   ✓    |      ✓      |
+| `GET /products`           |  ✓   |   ✓    |   ✓    |      —      |
+| `GET /products/search?q=` |  ✓   |   ✓    |   —    |      —      |
+
+The OpenAPI document describes a single shape. Clients relying on `slug` (e.g. to build
+category links) break on search results. The schema tolerates both fields as optional and
+documents why, rather than weakening the whole product contract.

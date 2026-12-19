@@ -10,6 +10,8 @@ export interface ProductQuery {
   readonly byCategory?: string;
   readonly byBrand?: string;
   readonly isRental?: boolean;
+  /** Inclusive price range, sent as `between=price,min,max`. */
+  readonly priceRange?: readonly [min: number, max: number];
 }
 
 /** `/products` endpoints (read side — catalog browsing). */
@@ -23,6 +25,8 @@ export class ProductsClient extends ApiClient {
         by_category: query.byCategory,
         by_brand: query.byBrand,
         is_rental: query.isRental,
+        between:
+          query.priceRange && `price,${String(query.priceRange[0])},${String(query.priceRange[1])}`,
       },
     });
   }

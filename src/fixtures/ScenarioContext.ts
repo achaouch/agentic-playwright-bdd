@@ -1,7 +1,10 @@
 import type { z } from 'zod';
 import type { ApiResponse } from '@api/ApiResponse';
+import type { Product } from '@api/schemas';
+import type { Address } from '@data/factories/address.factory';
 import type { CustomerData } from '@data/factories/user.factory';
 import type { Actor } from './auth.fixture';
+import type { CartLine } from './shop/CartSeeder';
 
 /** Values that steps hand over to later steps of the same scenario. */
 export interface ScenarioValues {
@@ -11,6 +14,16 @@ export interface ScenarioValues {
   actor: Actor;
   accessToken: string;
   lastResponse: ApiResponse<z.ZodType>;
+  /** Product the scenario is looking at. */
+  product: Product;
+  /** What the cart is expected to hold, kept up to date by the steps that change it. */
+  cartLines: CartLine[];
+  /** Line removed from the cart by a previous step. */
+  removedLine: CartLine;
+  /** Billing address shown by the checkout when the order was placed. */
+  billingAddress: Address;
+  /** Invoice number displayed on the order confirmation. */
+  invoiceNumber: string;
 }
 
 /**
@@ -23,6 +36,11 @@ export class ScenarioContext {
   /** Stores a value for later steps. */
   set<K extends keyof ScenarioValues>(key: K, value: ScenarioValues[K]): void {
     this.values[key] = value;
+  }
+
+  /** Reads a value that previous steps may or may not have stored. */
+  find<K extends keyof ScenarioValues>(key: K): ScenarioValues[K] | undefined {
+    return this.values[key];
   }
 
   /**

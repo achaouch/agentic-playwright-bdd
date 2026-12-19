@@ -2,8 +2,11 @@ import { test as base } from 'playwright-bdd';
 import { Header } from '@components/Header';
 import { AccountPage } from '@pages/AccountPage';
 import { AdminDashboardPage } from '@pages/AdminDashboardPage';
+import { CartPage } from '@pages/CartPage';
+import { CheckoutPage } from '@pages/CheckoutPage';
 import { HomePage } from '@pages/HomePage';
 import { LoginPage } from '@pages/LoginPage';
+import { ProductPage } from '@pages/ProductPage';
 import { RegisterPage } from '@pages/RegisterPage';
 
 /** Page Objects injected into step definitions, created lazily per scenario. */
@@ -15,6 +18,9 @@ export interface PageFixtures {
   registerPage: RegisterPage;
   accountPage: AccountPage;
   adminDashboardPage: AdminDashboardPage;
+  productPage: ProductPage;
+  cartPage: CartPage;
+  checkoutPage: CheckoutPage;
 }
 
 export const pagesTest = base.extend<PageFixtures>({
@@ -35,5 +41,14 @@ export const pagesTest = base.extend<PageFixtures>({
   },
   adminDashboardPage: async ({ page }, use) => {
     await use(new AdminDashboardPage(page));
+  },
+  productPage: async ({ page }, use) => {
+    await use(new ProductPage(page));
+  },
+  cartPage: async ({ page }, use) => {
+    await use(new CartPage(page));
+  },
+  checkoutPage: async ({ page }, use) => {
+    await use(new CheckoutPage(page));
   },
 });

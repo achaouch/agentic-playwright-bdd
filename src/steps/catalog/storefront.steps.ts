@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import { Given, Then } from '@fixtures/index';
 
-Given('the shopper opens the storefront', async ({ homePage }) => {
+Given('the shopper/customer is on the storefront', async ({ homePage }) => {
   await homePage.open();
 });
 
