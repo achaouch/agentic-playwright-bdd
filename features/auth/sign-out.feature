@@ -1,4 +1,6 @@
-@auth @as-new-customer
+# @auth-form: opens /auth/* pages, which the hosted demo protects with a bot challenge on
+# CI runners. Skipped visibly there, runs everywhere else (docs/KNOWN_ISSUES.md#ki-004).
+@auth @as-new-customer @auth-form
 Feature: Sign out
   As a signed-in customer
   I want to sign out

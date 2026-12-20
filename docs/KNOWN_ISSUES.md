@@ -78,3 +78,35 @@ The same product embeds its `category` differently depending on the endpoint:
 The OpenAPI document describes a single shape. Clients relying on `slug` (e.g. to build
 category links) break on search results. The schema tolerates both fields as optional and
 documents why, rather than weakening the whole product contract.
+
+---
+
+## KI-004 — Bot challenge on `/auth/*` pages of the hosted demo (CI only)
+
+- **Found:** 2026-12-19, first CI run on GitHub Actions
+- **Type:** Environment constraint — not a defect of the application under test
+- **GitHub issue:** _to be opened_
+
+### Observation
+
+On GitHub-hosted runners, every navigation to `/auth/login` or `/auth/register` of
+`practicesoftwaretesting.com` is answered with a Cloudflare Turnstile page
+("Performing security verification — Verify you are human"). Evidence from the CI report:
+the failing screenshots show the challenge, and no API call failed (the API, and the setup
+project authenticating through it, work on the same runners). Locally, no challenge is shown.
+
+### Decision
+
+- The challenge is **not bypassed**: circumventing a third party's bot protection is not an
+  acceptable testing practice.
+- Scenarios opening `/auth/*` carry `@auth-form`. A declared environment constraint
+  (`src/config/constraints.ts`) skips them **visibly** — the report shows the reason — only
+  when running on CI against the hosted demo. They still run locally and against a
+  self-hosted Toolshop (`TEST_ENV=local`).
+- Authentication remains covered on CI by the API scenarios and by the API-based sessions
+  (`@as-*` personas), which exercise the same backend without the login form.
+
+### Exit plan
+
+Run the full suite on CI against a self-hosted Toolshop started with the official
+`docker compose` setup (planned with the nightly workflow), where no challenge applies.

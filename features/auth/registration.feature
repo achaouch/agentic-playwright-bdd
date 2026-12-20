@@ -1,4 +1,6 @@
-@auth
+# @auth-form: opens /auth/* pages, which the hosted demo protects with a bot challenge on
+# CI runners. Skipped visibly there, runs everywhere else (docs/KNOWN_ISSUES.md#ki-004).
+@auth @auth-form
 Feature: Customer registration
   As a visitor
   I want to create a customer account

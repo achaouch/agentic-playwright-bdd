@@ -1,4 +1,6 @@
-@auth
+# @auth-form: opens /auth/* pages, which the hosted demo protects with a bot challenge on
+# CI runners. Skipped visibly there, runs everywhere else (docs/KNOWN_ISSUES.md#ki-004).
+@auth @auth-form
 Feature: Sign in
   As a returning user
   I want to sign in with my credentials
