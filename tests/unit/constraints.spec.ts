@@ -7,7 +7,7 @@ test.describe('config: environment constraints', () => {
 
   test('blocks @auth-form scenarios on CI against the hosted demo, with a reason', () => {
     const constraint = blockingConstraint(['@auth', '@auth-form'], hostedOnCI);
-    expect(constraint?.reason).toMatch(/Cloudflare Turnstile.*KI-004/);
+    expect(constraint?.reason).toMatch(/Cloudflare Turnstile.*KNOWN_ISSUES\.md#ki-004/);
   });
 
   test('lets other scenarios run on CI against the hosted demo', () => {
