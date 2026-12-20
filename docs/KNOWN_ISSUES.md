@@ -16,7 +16,7 @@ When the defect is fixed, remove the tag: the scenario must then pass unchanged.
 
 - **Found:** 2026-12-19, by `The address entered at registration is stored completely`
 - **Severity:** Major — customer address data silently lost (impacts invoicing / delivery)
-- **GitHub issue:** _to be opened when the repository is published_
+- **GitHub issue:** [#1](https://github.com/achaouch/agentic-playwright-bdd/issues/1)
 
 ### Steps to reproduce
 
@@ -48,7 +48,7 @@ contains no `house_number` key, although the API accepts and stores it when prov
 
 - **Found:** 2026-12-19, while modelling the cart (`CartLine` component)
 - **Severity:** Major for accessibility (WCAG 2.2 — 4.1.2 Name, Role, Value)
-- **GitHub issue:** _to be opened when the repository is published_
+- **GitHub issue:** [#2](https://github.com/achaouch/agentic-playwright-bdd/issues/2)
 
 The control removing a cart line is an `<a class="btn btn-danger">` with no `href`, no text,
 no `aria-label` and no `data-test`. Assistive technologies announce nothing (no role, no
@@ -65,7 +65,7 @@ commented exception to the locator policy. Expected fix: a `<button>` with
 
 - **Found:** 2026-12-19, by the zod contract validation of the catalog oracle
 - **Severity:** Minor — API consistency / contract
-- **GitHub issue:** _to be opened when the repository is published_
+- **GitHub issue:** [#3](https://github.com/achaouch/agentic-playwright-bdd/issues/3)
 
 The same product embeds its `category` differently depending on the endpoint:
 
@@ -85,7 +85,7 @@ documents why, rather than weakening the whole product contract.
 
 - **Found:** 2026-12-19, first CI run on GitHub Actions
 - **Type:** Environment constraint — not a defect of the application under test
-- **GitHub issue:** _to be opened_
+- **GitHub issue:** [#4](https://github.com/achaouch/agentic-playwright-bdd/issues/4)
 
 ### Observation
 

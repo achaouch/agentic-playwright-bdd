@@ -18,7 +18,7 @@ export class CartLine extends BaseComponent {
     this.lineTotalLabel = root.getByTestId('line-price');
     // Justified exception to the locator policy: the remove control is an <a> without
     // href, text, aria-label or data-test, so it has no role or name to target.
-    // Accessibility defect reported as KI-002 (docs/KNOWN_ISSUES.md).
+    // Accessibility defect reported as KI-002 (https://github.com/achaouch/agentic-playwright-bdd/issues/2).
     // eslint-disable-next-line playwright/no-raw-locators
     this.removeButton = root.locator('a.btn-danger');
   }

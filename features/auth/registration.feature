@@ -25,7 +25,7 @@ Feature: Customer registration
 
   # KNOWN DEFECT KI-001 — the registration form never sends the house number to the API,
   # so it is stored as null. Kept visible as @fixme instead of being deleted or relaxed.
-  # Details and evidence: docs/KNOWN_ISSUES.md#ki-001
+  # Details and evidence: docs/KNOWN_ISSUES.md#ki-001 — tracked in https://github.com/achaouch/agentic-playwright-bdd/issues/1
   @regression @fixme
   Scenario: The address entered at registration is stored completely
     When they register with valid personal details

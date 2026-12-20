@@ -24,7 +24,7 @@ export const ENVIRONMENT_CONSTRAINTS: readonly EnvironmentConstraint[] = [
     reason:
       'Hosted demo protects /auth/* with a Cloudflare Turnstile challenge for automated ' +
       'browsers on CI runners; not bypassed by design. Runs locally and against a ' +
-      'self-hosted Toolshop. See docs/KNOWN_ISSUES.md#ki-004',
+      'self-hosted Toolshop. See docs/KNOWN_ISSUES.md#ki-004 (https://github.com/achaouch/agentic-playwright-bdd/issues/4)',
     appliesTo: (config) => config.isCI && new URL(config.baseUrl).hostname === HOSTED_DEMO_HOST,
   },
 ];
