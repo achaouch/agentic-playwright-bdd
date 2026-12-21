@@ -12,6 +12,9 @@ export default defineConfig(
       '.features-gen/',
       'tests/agents/drafts/',
       '.playwright-mcp/',
+      'allure-history/',
+      // Tool configuration in plain JavaScript (outside the TypeScript project).
+      'allurerc.mjs',
       'playwright-report/',
       'blob-report/',
       'test-results/',

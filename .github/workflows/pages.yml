@@ -1,0 +1,77 @@
+name: Publish reports
+
+# Publishes the reports of the latest nightly regression on GitHub Pages:
+#   /             landing page
+#   /playwright/  merged Playwright HTML report (traces, screenshots, videos)
+#   /allure/      Allure report, with trends kept across runs (history.jsonl)
+
+on:
+  workflow_run:
+    workflows: [Nightly regression]
+    types: [completed]
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to GitHub Pages
+    # Publish failing runs too: a red nightly is exactly what the report is for.
+    if: ${{ github.event.workflow_run.conclusion != 'cancelled' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Download nightly reports
+        uses: actions/download-artifact@v8
+        with:
+          name: nightly-reports
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Restore Allure history from the published site
+        run: |
+          mkdir -p allure-history
+          curl -fsSL "${{ steps.pages.outputs.base_url }}/allure/history.jsonl" \
+            -o allure-history/history.jsonl || echo "No published history yet: starting a new one."
+
+      - name: Generate Allure report
+        run: npx allure generate allure-results --output site/allure
+
+      - name: Assemble site
+        env:
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          cp -r playwright-report site/playwright
+          cp allure-history/history.jsonl site/allure/history.jsonl
+          sed -e "s|{{RUN_URL}}|${RUN_URL}|g" \
+              -e "s|{{RUN_CONCLUSION}}|${RUN_CONCLUSION}|g" \
+              -e "s|{{RUN_SHA}}|${RUN_SHA:0:7}|g" \
+              -e "s|{{GENERATED_AT}}|$(date -u '+%Y-%m-%d %H:%M UTC')|g" \
+              .github/pages/index.html > site/index.html
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5

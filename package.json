@@ -28,7 +28,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run format:check && npm run typecheck && bddgen && npm run test:unit"
+    "check": "npm run lint && npm run format:check && npm run typecheck && bddgen && npm run test:unit",
+    "report:allure": "allure generate allure-results --clean && allure open"
   },
   "keywords": [
     "playwright",
@@ -47,6 +48,8 @@
     "@faker-js/faker": "^10.6.0",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
+    "allure": "^3.34.1",
+    "allure-playwright": "^3.16.0",
     "dotenv": "^18.0.10",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",

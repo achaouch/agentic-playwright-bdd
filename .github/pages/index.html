@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>agentic-playwright-bdd — test reports</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        max-width: 46rem;
+        margin: 3rem auto;
+        padding: 0 1.25rem;
+        line-height: 1.55;
+      }
+      h1 {
+        font-size: 1.6rem;
+        margin-bottom: 0.25rem;
+      }
+      .cards {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        margin: 2rem 0;
+      }
+      .card {
+        border: 1px solid #8884;
+        border-radius: 0.6rem;
+        padding: 1rem 1.25rem;
+        text-decoration: none;
+        color: inherit;
+      }
+      .card:hover,
+      .card:focus-visible {
+        border-color: #2f6feb;
+      }
+      .card strong {
+        display: block;
+        font-size: 1.1rem;
+        margin-bottom: 0.25rem;
+      }
+      .meta {
+        font-size: 0.9rem;
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>agentic-playwright-bdd — test reports</h1>
+      <p>
+        Nightly regression of the <a href="https://practicesoftwaretesting.com">Toolshop</a> demo:
+        every scenario on Chromium, Firefox, WebKit, mobile Chrome and the API, sharded on 4
+        runners.
+      </p>
+      <div class="cards">
+        <a class="card" href="allure/">
+          <strong>Allure report</strong>
+          Trends across nights, suites by feature, tags, known issues.
+        </a>
+        <a class="card" href="playwright/">
+          <strong>Playwright HTML report</strong>
+          Per-test traces, screenshots and videos of failures.
+        </a>
+      </div>
+      <p class="meta">
+        Last run: <a href="{{RUN_URL}}">{{RUN_CONCLUSION}}</a> · commit {{RUN_SHA}} · generated
+        {{GENERATED_AT}}.<br />
+        Failures linked to known defects of the demo are documented in
+        <a href="https://github.com/achaouch/agentic-playwright-bdd/blob/main/docs/KNOWN_ISSUES.md"
+          >KNOWN_ISSUES.md</a
+        >. Source:
+        <a href="https://github.com/achaouch/agentic-playwright-bdd"
+          >github.com/achaouch/agentic-playwright-bdd</a
+        >.
+      </p>
+    </main>
+  </body>
+</html>

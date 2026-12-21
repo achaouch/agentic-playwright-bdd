@@ -321,7 +321,7 @@ Same as KI-004: a self-hosted Toolshop in CI, where accounts are not shared.
 
 - **Found:** 2026-12-21, by the Planner agent (suspected defect SD-1), confirmed by API
 - **Severity:** Minor — catalog data: wrong breadcrumb/label, wrong category filter results
-- **GitHub issue:** _to be opened_
+- **GitHub issue:** [#15](https://github.com/achaouch/agentic-playwright-bdd/issues/15)
 
 The three rental products (Excavator, Bulldozer, Crane) have `category.name = "Drill"` in
 `GET /products?is_rental=true`, and the product page shows "Drill" as their category.
@@ -335,7 +335,7 @@ Not automated: asserting a "correct" category would encode a guess about intende
 
 - **Found:** 2026-12-21, by the Planner agent (suspected defect SD-2), confirmed manually
 - **Severity:** Minor — usability: dead end without explanation (shared or stale links)
-- **GitHub issue:** _to be opened_
+- **GitHub issue:** [#16](https://github.com/achaouch/agentic-playwright-bdd/issues/16)
 
 `/product/<well-formed unknown id>`: the API answers 404 `{"message": "Requested item not
 found"}`, but the page only shows a "Related products" heading — no message, no redirect.

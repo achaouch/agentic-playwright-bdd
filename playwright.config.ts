@@ -32,9 +32,24 @@ export default defineConfig({
   ...(forAgents && { workers: 1 }),
   timeout: 30_000,
   expect: { timeout: 7_000 },
-  reporter: config.isCI
-    ? [['list'], ['blob'], ['github'], ['html', { open: 'never' }]]
-    : [['list'], ['html', { open: 'never' }]],
+  reporter: [
+    ['list'],
+    ['html', { open: 'never' }],
+    // Raw results for the Allure report (trends, categories) published on GitHub Pages.
+    [
+      'allure-playwright',
+      {
+        resultsDir: 'allure-results',
+        environmentInfo: {
+          environment: config.envName,
+          baseUrl: config.baseUrl,
+          apiUrl: config.apiUrl,
+        },
+      },
+    ],
+    // Sharded nightly runs merge their blob reports into one HTML report.
+    ...(config.isCI ? ([['blob'], ['github']] as const) : []),
+  ],
   use: {
     baseURL: config.baseUrl,
     testIdAttribute: 'data-test',

@@ -35,3 +35,6 @@ tests/agents/drafts/
 .claude/settings.local.json
 # Playwright MCP server snapshots (agent sessions)
 .playwright-mcp/
+
+# Allure history restored by CI
+allure-history/

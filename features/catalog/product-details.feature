@@ -43,7 +43,7 @@ Feature: Product details
 
   # KNOWN DEFECT KI-016 — opening an unknown product shows an empty page, without any
   # message or redirect. Kept visible as @fixme until fixed.
-  # Details and evidence: docs/KNOWN_ISSUES.md#ki-016
+  # Details and evidence: docs/KNOWN_ISSUES.md#ki-016 — tracked in https://github.com/achaouch/agentic-playwright-bdd/issues/16
   @regression @fixme
   Scenario: Opening a product that does not exist is explained
     When the shopper opens a product that does not exist
