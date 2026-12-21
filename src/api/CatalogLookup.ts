@@ -49,6 +49,13 @@ export class CatalogLookup {
     return found.slice(0, count);
   }
 
+  /** The first product a customer can simply buy (see {@link purchasableProducts}). */
+  async purchasableProduct(): Promise<Product> {
+    const [product] = await this.purchasableProducts(1);
+    if (product === undefined) throw new Error('Catalog holds no purchasable product');
+    return product;
+  }
+
   /** Id of the category with the given name, at any depth of the tree. */
   async categoryId(name: string): Promise<string> {
     const tree = await (await this.api.catalog.categoryTree()).data(200);

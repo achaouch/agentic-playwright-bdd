@@ -1,4 +1,5 @@
 import { test as base } from 'playwright-bdd';
+import { AccessibilityAudit } from '@a11y/AccessibilityAudit';
 import { Header } from '@components/Header';
 import { AccountPage } from '@pages/AccountPage';
 import { AdminDashboardPage } from '@pages/AdminDashboardPage';
@@ -21,6 +22,8 @@ export interface PageFixtures {
   productPage: ProductPage;
   cartPage: CartPage;
   checkoutPage: CheckoutPage;
+  /** axe-core audit of whatever page is currently displayed. */
+  accessibility: AccessibilityAudit;
 }
 
 export const pagesTest = base.extend<PageFixtures>({
@@ -50,5 +53,8 @@ export const pagesTest = base.extend<PageFixtures>({
   },
   checkoutPage: async ({ page }, use) => {
     await use(new CheckoutPage(page));
+  },
+  accessibility: async ({ page }, use) => {
+    await use(new AccessibilityAudit(page));
   },
 });

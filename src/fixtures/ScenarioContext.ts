@@ -1,6 +1,6 @@
 import type { z } from 'zod';
 import type { ApiResponse } from '@api/ApiResponse';
-import type { Product } from '@api/schemas';
+import type { CreatedProduct, Product, ProductInput } from '@api/schemas';
 import type { Address } from '@data/factories/address.factory';
 import type { CustomerData } from '@data/factories/user.factory';
 import type { Actor } from './auth.fixture';
@@ -24,6 +24,14 @@ export interface ScenarioValues {
   billingAddress: Address;
   /** Invoice number displayed on the order confirmation. */
   invoiceNumber: string;
+  /** Product body a step submitted to the API. */
+  productDraft: ProductInput;
+  /** Product published on the demo for this scenario. */
+  publishedProduct: CreatedProduct;
+  /** Cart built through the API by the scenario. */
+  cartId: string;
+  /** Quantity of `product` the API cart is expected to hold. */
+  expectedQuantity: number;
 }
 
 /**

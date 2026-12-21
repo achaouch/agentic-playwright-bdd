@@ -76,3 +76,38 @@ defineParameterType({
   regexp: new RegExp(Object.keys(SORT_OPTIONS).map(escapeRegExp).join('|')),
   transformer: (option: string): SortLabel => option as SortLabel,
 });
+
+/** How the API turns a request down: the answer a client can rely on. */
+export const REJECTIONS = {
+  unauthenticated: 401,
+  forbidden: 403,
+  'not found': 404,
+} as const;
+export type Rejection = keyof typeof REJECTIONS;
+
+/** `{rejection}` — `unauthenticated` (401), `forbidden` (403), `not found` (404). */
+defineParameterType({
+  name: 'rejection',
+  regexp: new RegExp(Object.keys(REJECTIONS).join('|')),
+  transformer: (rejection: string): Rejection => rejection as Rejection,
+});
+
+export const PROTECTED_RESOURCES = ['the profile', 'the invoices', 'the users'] as const;
+export type ProtectedResource = (typeof PROTECTED_RESOURCES)[number];
+
+/** `{protectedResource}` — an API resource reserved to authenticated clients. */
+defineParameterType({
+  name: 'protectedResource',
+  regexp: new RegExp(PROTECTED_RESOURCES.join('|')),
+  transformer: (resource: string): ProtectedResource => resource as ProtectedResource,
+});
+
+export const INVALID_TOKENS = ['malformed', 'tampered', 'revoked'] as const;
+export type InvalidToken = (typeof INVALID_TOKENS)[number];
+
+/** `{invalidToken}` — a way a bearer token can be unusable. */
+defineParameterType({
+  name: 'invalidToken',
+  regexp: new RegExp(INVALID_TOKENS.join('|')),
+  transformer: (token: string): InvalidToken => token as InvalidToken,
+});

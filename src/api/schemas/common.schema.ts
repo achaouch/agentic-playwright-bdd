@@ -40,4 +40,22 @@ export const AuthErrorSchema = z.object({ error: z.string().min(1) });
 /** Laravel validation errors (HTTP 422 / 409): field name → list of messages. */
 export const ValidationErrorSchema = z.record(z.string(), z.array(z.string()).nonempty());
 
+/**
+ * Validation errors wrapped with a summary message, as answered by the cart endpoints:
+ * `{ "message": "...", "errors": { "quantity": ["..."] } }`. See KI-008.
+ */
+export const ValidationEnvelopeSchema = z.object({
+  message: z.string().min(1),
+  errors: ValidationErrorSchema,
+});
+
+/** Either validation error shape the API uses, reduced to the field → messages map. */
+export const AnyValidationErrorSchema = z.union([
+  ValidationEnvelopeSchema.transform((body) => body.errors),
+  ValidationErrorSchema,
+]);
+
+/** Write endpoints acknowledging success without returning the resource. */
+export const SuccessFlagSchema = z.object({ success: z.literal(true) });
+
 export type ValidationErrors = z.infer<typeof ValidationErrorSchema>;

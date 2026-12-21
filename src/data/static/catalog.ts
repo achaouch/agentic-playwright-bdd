@@ -22,12 +22,7 @@ export const SORT_OPTIONS = {
 
 export type SortLabel = keyof typeof SORT_OPTIONS;
 
-export const TOP_LEVEL_CATEGORIES = [
-  'Hand Tools',
-  'Power Tools',
-  'Other',
-  'Special Tools',
-] as const;
+export const TOP_LEVEL_CATEGORIES = ['Hand Tools', 'Power Tools', 'Other'] as const;
 
 export type TopLevelCategory = (typeof TOP_LEVEL_CATEGORIES)[number];
 

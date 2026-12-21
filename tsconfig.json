@@ -29,7 +29,8 @@
       "@fixtures/*": ["./src/fixtures/*"],
       "@data/*": ["./src/data/*"],
       "@steps/*": ["./src/steps/*"],
-      "@utils/*": ["./src/utils/*"]
+      "@utils/*": ["./src/utils/*"],
+      "@a11y/*": ["./src/a11y/*"]
     }
   },
   "include": [

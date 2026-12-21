@@ -55,9 +55,37 @@ export const ProductSchema = ProductSummarySchema.extend({
 
 export const ProductPageSchema = paginated(ProductSchema);
 
+/**
+ * Body of `POST /products` and `PUT /products/{id}` (all fields required on creation).
+ * Kept as a plain type: invalid bodies are deliberately sent by negative scenarios.
+ */
+export interface ProductInput {
+  name: string;
+  description: string;
+  price: number;
+  category_id: string;
+  brand_id: string;
+  product_image_id: string;
+  is_location_offer: boolean;
+  is_rental: boolean;
+  co2_rating: 'A' | 'B' | 'C' | 'D' | 'E';
+}
+
+/**
+ * Product as answered by `POST /products`. Unlike the read endpoints, the stock is not
+ * known yet (`in_stock: null`) and the id comes back in lower case. See KI-008.
+ */
+export const CreatedProductSchema = ProductSchema.extend({
+  in_stock: z.boolean().nullable(),
+});
+
+export const ProductImageListSchema = z.array(ProductImageSchema);
+
 export type Brand = z.infer<typeof BrandSchema>;
 export type Category = z.infer<typeof CategorySchema>;
 export type CategoryNode = z.infer<typeof CategoryNodeSchema>;
 export type ProductSummary = z.infer<typeof ProductSummarySchema>;
 export type Product = z.infer<typeof ProductSchema>;
 export type ProductPage = z.infer<typeof ProductPageSchema>;
+export type CreatedProduct = z.infer<typeof CreatedProductSchema>;
+export type ProductImage = z.infer<typeof ProductImageSchema>;

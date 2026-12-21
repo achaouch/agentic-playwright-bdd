@@ -99,3 +99,13 @@ Then('the products of page {int} are listed', async ({ homePage, catalog }, page
     await catalog.storefrontNames({ page: pageNumber }),
   );
 });
+
+When('they search the catalog for that product', async ({ homePage, ctx }) => {
+  await homePage.searchFor(ctx.get('publishedProduct').name);
+});
+
+Then('it is the only product listed, at its published price', async ({ homePage, ctx }) => {
+  const { name, price } = ctx.get('publishedProduct');
+  await expect(homePage.productNameLabels).toHaveText([name]);
+  expect(await homePage.productPrices()).toEqual([price]);
+});

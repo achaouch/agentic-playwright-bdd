@@ -1,6 +1,17 @@
 import { expect, test } from '@playwright/test';
 import { PasswordSchema, RegisterUserSchema } from '@api/schemas';
-import { aCustomer, buildCustomer, buildPassword, COUNTRIES, COUNTRY_CODES } from '@data/index';
+import {
+  aCustomer,
+  buildCustomer,
+  buildPassword,
+  buildProduct,
+  buildProductName,
+  COUNTRIES,
+  COUNTRY_CODES,
+  STOREFRONT_DEFAULT_FILTERS,
+  STOREFRONT_SEARCH_MAX_LENGTH,
+  TEST_PRODUCT_PREFIX,
+} from '@data/index';
 
 test.describe('data: customer factory', () => {
   test('builds customers honouring the registration contract', () => {
@@ -45,5 +56,32 @@ test.describe('data: customer factory', () => {
     expect(customer.password).toBe('weak');
     expect(COUNTRY_CODES).toContain(customer.address.country);
     expect(RegisterUserSchema.safeParse(customer).success).toBe(false);
+  });
+});
+
+test.describe('data: product factory', () => {
+  const references = {
+    categoryId: 'c'.repeat(26),
+    brandId: 'b'.repeat(26),
+    imageId: 'i'.repeat(26),
+  };
+
+  test('builds unique product names a shopper can search for', () => {
+    const names = Array.from({ length: 50 }, () => buildProductName());
+    expect(new Set(names).size).toBe(names.length);
+    for (const name of names) {
+      expect(name.length).toBeLessThanOrEqual(STOREFRONT_SEARCH_MAX_LENGTH);
+      expect(name.startsWith(`${TEST_PRODUCT_PREFIX} `)).toBe(true);
+      // KI-009: a word shorter than 3 letters makes multi-word searches find nothing.
+      expect(name.split(' ').every((word) => word.length >= 3)).toBe(true);
+    }
+  });
+
+  test('builds products purchasable on the storefront', () => {
+    const product = buildProduct(references);
+    expect(product.price).toBeGreaterThanOrEqual(STOREFRONT_DEFAULT_FILTERS.priceRange[0]);
+    expect(product.price).toBeLessThanOrEqual(STOREFRONT_DEFAULT_FILTERS.priceRange[1]);
+    expect(product).toMatchObject({ is_rental: false, is_location_offer: false });
+    expect(buildProduct(references, { price: 7 }).price).toBe(7);
   });
 });

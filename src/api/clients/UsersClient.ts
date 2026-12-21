@@ -1,6 +1,6 @@
 import { ApiClient } from '../ApiClient';
 import type { ApiResponse } from '../ApiResponse';
-import { UserSchema, TokenSchema, type RegisterUser } from '../schemas';
+import { UserSchema, TokenSchema, paginated, type RegisterUser } from '../schemas';
 import { z } from 'zod';
 
 export interface LoginRequest {
@@ -9,6 +9,7 @@ export interface LoginRequest {
 }
 
 const LogoutSchema = z.object({ message: z.string() });
+const UserPageSchema = paginated(UserSchema);
 
 /** `/users` endpoints: registration, authentication and profile. */
 export class UsersClient extends ApiClient {
@@ -32,5 +33,10 @@ export class UsersClient extends ApiClient {
   /** `GET /users/logout` — invalidates the current token. Requires a token. */
   async logout(): Promise<ApiResponse<typeof LogoutSchema>> {
     return this.send('GET', '/users/logout', LogoutSchema);
+  }
+
+  /** `GET /users` — paginated customer accounts. Administrators only. */
+  async list(page = 1): Promise<ApiResponse<typeof UserPageSchema>> {
+    return this.send('GET', '/users', UserPageSchema, { params: { page } });
   }
 }
