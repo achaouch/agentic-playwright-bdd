@@ -41,6 +41,15 @@ export class ProductPage extends BasePage {
   }
 
   /**
+   * Waits until the product photo is loaded and decoded: shoppers can use the page before,
+   * but a capture would show a broken image. Fails if the photo cannot be decoded.
+   */
+  protected override async settleForCapture(): Promise<void> {
+    const photo = this.page.getByRole('figure').getByRole('img');
+    await photo.evaluate((image) => (image as HTMLImageElement).decode());
+  }
+
+  /**
    * Masks the product name (unique per test product) and the related products (other
    * products of the shared catalog). The capture stays the viewport: below it, the related
    * products section grows with whatever other scenarios publish in the same category.

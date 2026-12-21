@@ -23,7 +23,7 @@ Then(
       'product page': productPage,
       'contact page': contactPage,
     };
-    const { page, fullPage, mask } = shown[visualPage].visualSnapshot();
+    const { page, fullPage, mask } = await shown[visualPage].visualSnapshot();
     await expect(page).toHaveScreenshot(`${visualPage.replaceAll(' ', '-')}.png`, {
       fullPage,
       mask,

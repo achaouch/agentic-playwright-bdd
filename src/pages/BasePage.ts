@@ -40,8 +40,10 @@ export abstract class BasePage {
    * The page as a visual check captures it. Areas whose content the demo changes on its
    * own (announcement bars, live widgets, build stamp) or that hold shared catalog data
    * are masked, so that only the layout and the static content of the page are compared.
+   * Resolves once the page is fully rendered (see {@link settleForCapture}).
    */
-  visualSnapshot(): VisualSnapshot {
+  async visualSnapshot(): Promise<VisualSnapshot> {
+    await this.settleForCapture();
     return {
       page: this.page,
       fullPage: this.capturesFullPage,
@@ -51,6 +53,14 @@ export abstract class BasePage {
 
   /** Whether {@link visualSnapshot} covers the whole page; the viewport by default. */
   protected readonly capturesFullPage: boolean = false;
+
+  /**
+   * Waits for what the page renders after it is ready for interaction (e.g. images), so that
+   * a capture is never taken half-rendered. Nothing by default; pages override it.
+   */
+  protected settleForCapture(): Promise<void> {
+    return Promise.resolve();
+  }
 
   /** Page-specific areas to mask in {@link visualSnapshot}; pages override it. */
   protected dynamicAreas(): Locator[] {
