@@ -29,7 +29,8 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run format:check && npm run typecheck && bddgen && npm run test:unit",
-    "report:allure": "allure generate allure-results --clean && allure open"
+    "report:allure": "allure generate allure-results --clean && allure open",
+    "demo:gif": "bash scripts/record-demo-gif.sh"
   },
   "keywords": [
     "playwright",

@@ -15,6 +15,11 @@ app, including a critical authorization flaw.
 System under test: [Toolshop](https://practicesoftwaretesting.com) — a public demo shop with
 a REST API ([api.practicesoftwaretesting.com](https://api.practicesoftwaretesting.com)).
 
+![The end-to-end checkout scenario running on Chromium: search, product page, cart, billing address, payment and order confirmation](docs/assets/demo.gif)
+
+_The `@critical @e2e` checkout journey, recorded by Playwright (slowed down) and regenerated
+with `npm run demo:gif`._
+
 ## Highlights
 
 - **232 tests per run:** 49 UI scenarios × Chromium, Firefox, WebKit, mobile Chrome, 3
@@ -98,6 +103,7 @@ Requires Node LTS (`.nvmrc`).
 | `npm run report`          | Open the last Playwright HTML report                          |
 | `npm run report:allure`   | Generate and open the Allure report of the last run           |
 | `npm run check`           | Lint, format, typecheck, `bddgen`, unit tests (pre-push gate) |
+| `npm run demo:gif`        | Re-record the README animation (needs ffmpeg)                 |
 
 ### Run by tag or scenario
 

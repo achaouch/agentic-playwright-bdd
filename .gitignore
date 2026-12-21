@@ -38,3 +38,6 @@ tests/agents/drafts/
 
 # Allure history restored by CI
 allure-history/
+
+# Raw recording of `npm run demo:gif`
+.demo-recording/

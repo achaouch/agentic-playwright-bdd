@@ -24,6 +24,12 @@ const VISUAL_TAG = /@visual(\s|$)/;
  */
 const forAgents = process.env.PLAYWRIGHT_AGENTS === '1';
 
+/**
+ * Set by `npm run demo:gif` only: records every test in HD, slowed down so that a viewer can
+ * follow the journey, for the animation of the README (scripts/record-demo-gif.sh).
+ */
+const recordDemo = process.env.RECORD_DEMO === '1';
+
 export default defineConfig({
   testDir: bddTestDir,
   fullyParallel: true,
@@ -63,7 +69,8 @@ export default defineConfig({
     testIdAttribute: 'data-test',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    video: recordDemo ? { mode: 'on', size: { width: 1280, height: 720 } } : 'retain-on-failure',
+    ...(recordDemo && { launchOptions: { slowMo: 900 } }),
     actionTimeout: 10_000,
     navigationTimeout: 20_000,
   },
