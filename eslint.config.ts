@@ -10,6 +10,7 @@ export default defineConfig(
     ignores: [
       'node_modules/',
       '.features-gen/',
+      'tests/agents/drafts/',
       'playwright-report/',
       'blob-report/',
       'test-results/',

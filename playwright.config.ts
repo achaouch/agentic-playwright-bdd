@@ -16,6 +16,12 @@ const bddTestDir = defineBddConfig({
 /** API scenarios need no browser: run them once, not once per browser. */
 const API_TAG = /@api(\s|$)/;
 
+/**
+ * Set by `.mcp.json` for the Playwright Test Agents (planner, generator, healer) only: adds
+ * the `agents` project holding their seed and draft tests, never run by the regular suite.
+ */
+const forAgents = process.env.PLAYWRIGHT_AGENTS === '1';
+
 export default defineConfig({
   testDir: bddTestDir,
   fullyParallel: true,
@@ -77,5 +83,15 @@ export default defineConfig({
       dependencies: ['setup'],
       use: { ...devices['Pixel 7'] },
     },
+    ...(forAgents
+      ? [
+          {
+            // Seed page of the agents and generator drafts (see docs/AI_AGENTS_WORKFLOW.md).
+            name: 'agents',
+            testDir: './tests/agents',
+            use: { ...devices['Desktop Chrome'] },
+          },
+        ]
+      : []),
   ],
 });

@@ -290,7 +290,7 @@ without text or `aria-label`: screen readers announce an unnamed "button".
 
 - **Found:** 2026-12-21, CI run of commit `a29c3cb`
 - **Type:** Environment constraint — not a defect of the application under test
-- **GitHub issue:** _to be opened_
+- **GitHub issue:** [#14](https://github.com/achaouch/agentic-playwright-bdd/issues/14)
 
 The shared accounts documented on the demo site are public: three wrong passwords from
 anyone lock them (HTTP 423, _"Account locked, too many failed attempts"_) until the demo
