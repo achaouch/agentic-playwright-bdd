@@ -15,7 +15,7 @@ new violation, while known ones are listed in the report of each scenario
 | [KI-001](#ki-001--house-number-lost-at-registration)                                 | Registration   | Open   | `features/auth/registration.feature` — address stored completely    |
 | [KI-002](#ki-002--cart-remove-control-has-no-accessible-name)                        | Cart / a11y    | Open   | Worked around in `src/components/CartLine.ts`                       |
 | [KI-003](#ki-003--embedded-category-shape-differs-between-product-endpoints)         | API contract   | Open   | Tolerated in `src/api/schemas/product.schema.ts`                    |
-| [KI-004](#ki-004--bot-challenge-on-auth-pages-of-the-hosted-demo-ci-only)            | Environment    | Open   | `@auth-form` scenarios skipped on CI against the hosted demo        |
+| [KI-004](#ki-004--bot-challenge-on-auth-pages-of-the-hosted-demo-ci-only)            | Environment    | Open   | `@auth-form`, `@browsing-journey` skipped on CI (hosted demo)       |
 | [KI-005](#ki-005--products-can-be-created-and-changed-without-authentication)        | API security   | Open   | `features/api/product-management.feature` — anonymous client (×2)   |
 | [KI-006](#ki-006--a-negative-price-is-accepted)                                      | API validation | Open   | `features/api/product-management.feature` — negative price          |
 | [KI-007](#ki-007--an-unknown-category-makes-product-creation-fail-with-http-500)     | API validation | Open   | `features/api/product-management.feature` — unknown category        |
@@ -130,6 +130,12 @@ project authenticating through it, work on the same runners). Locally, no challe
   (`src/config/constraints.ts`) skips them **visibly** — the report shows the reason — only
   when running on CI against the hosted demo. They still run locally and against a
   self-hosted Toolshop (`TEST_ENV=local`).
+- **Extended 2026-12-21:** the nightly showed the same challenge on `/checkout` for the one
+  scenario that walks the storefront first (home → search → product page → checkout): it
+  failed on chromium, firefox, webkit and mobile-chrome, on every retry, with the challenge in
+  the screenshot and trace (no `postcode-lookup` request ever left the page). Checkout
+  scenarios that open `/checkout` directly still pass on CI. That scenario carries
+  `@browsing-journey`, skipped visibly by a second constraint under the same conditions.
 - Authentication remains covered on CI by the API scenarios and by the API-based sessions
   (`@as-*` personas), which exercise the same backend without the login form.
 

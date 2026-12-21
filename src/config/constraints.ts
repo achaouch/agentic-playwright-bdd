@@ -17,6 +17,10 @@ export interface EnvironmentConstraint {
 }
 
 const HOSTED_DEMO_HOST = new URL(ENVIRONMENTS.prod.baseUrl).hostname;
+const KI_004 =
+  'See docs/KNOWN_ISSUES.md#ki-004 (https://github.com/achaouch/agentic-playwright-bdd/issues/4)';
+const onCIAgainstHostedDemo = (config: TestConfig): boolean =>
+  config.isCI && new URL(config.baseUrl).hostname === HOSTED_DEMO_HOST;
 
 export const ENVIRONMENT_CONSTRAINTS: readonly EnvironmentConstraint[] = [
   {
@@ -24,8 +28,16 @@ export const ENVIRONMENT_CONSTRAINTS: readonly EnvironmentConstraint[] = [
     reason:
       'Hosted demo protects /auth/* with a Cloudflare Turnstile challenge for automated ' +
       'browsers on CI runners; not bypassed by design. Runs locally and against a ' +
-      'self-hosted Toolshop. See docs/KNOWN_ISSUES.md#ki-004 (https://github.com/achaouch/agentic-playwright-bdd/issues/4)',
-    appliesTo: (config) => config.isCI && new URL(config.baseUrl).hostname === HOSTED_DEMO_HOST,
+      `self-hosted Toolshop. ${KI_004}`,
+    appliesTo: onCIAgainstHostedDemo,
+  },
+  {
+    tag: '@browsing-journey',
+    reason:
+      'Hosted demo answers /checkout with a Cloudflare challenge on CI runners once the ' +
+      'browser has walked through several storefront pages; not bypassed by design. Runs ' +
+      `locally and against a self-hosted Toolshop. ${KI_004}`,
+    appliesTo: onCIAgainstHostedDemo,
   },
 ];
 

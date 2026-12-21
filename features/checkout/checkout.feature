@@ -12,7 +12,9 @@ Feature: Checkout
     Then the order is confirmed with an invoice number
     And the invoice records the ordered products, total and billing address
 
-  @critical @e2e
+  # @browsing-journey: after several storefront pages, the hosted demo answers /checkout with
+  # a bot challenge on CI runners (KI-004, docs/KNOWN_ISSUES.md#ki-004, issue #4).
+  @critical @e2e @browsing-journey
   Scenario: A customer finds a product, puts it in the cart and orders it
     Given the customer is on the storefront
     When they search the catalog for "pliers"

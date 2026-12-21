@@ -50,18 +50,19 @@ See [`CLAUDE.md`](../CLAUDE.md) and the [architecture](ARCHITECTURE.md).
 
 ## Tags and execution
 
-| Tag                                           | Meaning                                    | Where it runs                      |
-| --------------------------------------------- | ------------------------------------------ | ---------------------------------- |
-| `@smoke`                                      | Must always work; fast                     | Every push (Chromium) + nightly    |
-| `@regression`                                 | Everything else                            | Nightly, 4 browser projects        |
-| `@critical`                                   | Revenue or security impact                 | Both                               |
-| `@e2e`                                        | Multi-page journey                         | Both, per tag                      |
-| `@api`                                        | No browser, `api` project                  | Every push + nightly               |
-| `@a11y`                                       | Accessibility audit                        | Nightly (+ storefront in smoke)    |
-| `@auth` `@catalog` `@cart` `@checkout`        | Functional domain                          | `npx playwright test --grep @cart` |
-| `@as-new-customer` `@as-customer` `@as-admin` | Persona of the scenario                    | —                                  |
-| `@fixme`                                      | Blocked by a known product defect          | Reported as fixme, never silent    |
-| `@auth-form`                                  | Opens `/auth/*` (Cloudflare on CI, KI-004) | Skipped visibly on CI only         |
+| Tag                                           | Meaning                                     | Where it runs                      |
+| --------------------------------------------- | ------------------------------------------- | ---------------------------------- |
+| `@smoke`                                      | Must always work; fast                      | Every push (Chromium) + nightly    |
+| `@regression`                                 | Everything else                             | Nightly, 4 browser projects        |
+| `@critical`                                   | Revenue or security impact                  | Both                               |
+| `@e2e`                                        | Multi-page journey                          | Both, per tag                      |
+| `@api`                                        | No browser, `api` project                   | Every push + nightly               |
+| `@a11y`                                       | Accessibility audit                         | Nightly (+ storefront in smoke)    |
+| `@auth` `@catalog` `@cart` `@checkout`        | Functional domain                           | `npx playwright test --grep @cart` |
+| `@as-new-customer` `@as-customer` `@as-admin` | Persona of the scenario                     | —                                  |
+| `@fixme`                                      | Blocked by a known product defect           | Reported as fixme, never silent    |
+| `@auth-form`                                  | Opens `/auth/*` (Cloudflare on CI, KI-004)  | Skipped visibly on CI only         |
+| `@browsing-journey`                           | Storefront pages, then `/checkout` (KI-004) | Skipped visibly on CI only         |
 
 Per run: 49 UI scenarios × 4 browser projects + 33 API scenarios = **229 tests**, plus
 framework self-tests. Pushes run the smoke and API subset in a few minutes; the nightly

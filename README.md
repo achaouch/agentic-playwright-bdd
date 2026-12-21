@@ -108,7 +108,8 @@ npx bddgen && npx playwright test -g "The cart shows each line and the total" --
 
 Tags: `@smoke` `@regression` `@critical` `@e2e` `@api` `@a11y` · domains `@auth` `@catalog`
 `@cart` `@checkout` · personas `@as-new-customer` `@as-customer` `@as-admin` · `@fixme`
-(known defect) · `@auth-form` (skipped on CI, KI-004).
+(known defect) · `@auth-form` / `@browsing-journey` (skipped on CI,
+KI-004).
 
 ## Design decisions
 
@@ -145,7 +146,7 @@ accessibility violations (KI-011 to KI-013).
 
 ## Roadmap
 
-- Self-hosted Toolshop (`docker compose`) in CI, to run `@auth-form` scenarios and avoid
+- Self-hosted Toolshop (`docker compose`) in CI, to run `@auth-form` and `@browsing-journey` scenarios and avoid
   shared-account lock-outs (exit plan of KI-004 and KI-014).
 - Visual regression with `toHaveScreenshot` and masks on dynamic areas.
 - Rental products and related products (deferred from the Planner review).

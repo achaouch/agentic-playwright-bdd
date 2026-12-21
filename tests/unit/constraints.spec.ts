@@ -10,6 +10,15 @@ test.describe('config: environment constraints', () => {
     expect(constraint?.reason).toMatch(/Cloudflare Turnstile.*KNOWN_ISSUES\.md#ki-004/);
   });
 
+  test('blocks @browsing-journey scenarios on CI against the hosted demo, with a reason', () => {
+    const constraint = blockingConstraint(['@checkout', '@browsing-journey'], hostedOnCI);
+    expect(constraint?.reason).toMatch(/Cloudflare challenge.*KNOWN_ISSUES\.md#ki-004/);
+  });
+
+  test('lets @browsing-journey scenarios run locally', () => {
+    expect(blockingConstraint(['@browsing-journey'], loadConfig({}))).toBeUndefined();
+  });
+
   test('lets other scenarios run on CI against the hosted demo', () => {
     expect(blockingConstraint(['@catalog', '@smoke'], hostedOnCI)).toBeUndefined();
   });
