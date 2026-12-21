@@ -12,18 +12,18 @@ export const KNOWN_A11Y_VIOLATIONS: readonly KnownViolation[] = [
     rule: 'label-content-name-mismatch',
     target: /^(#language|a\[data-test="nav-cart"\])$/,
     issue: 'KI-011',
-    link: `${KNOWN_ISSUES}#ki-011`,
+    link: `${KNOWN_ISSUES}#ki-011 (https://github.com/achaouch/agentic-playwright-bdd/issues/10)`,
   },
   {
     rule: 'list',
     target: /^\.checkbox(:nth-child\(\d+\))? > ul$/,
     issue: 'KI-012',
-    link: `${KNOWN_ISSUES}#ki-012`,
+    link: `${KNOWN_ISSUES}#ki-012 (https://github.com/achaouch/agentic-playwright-bdd/issues/11)`,
   },
   {
     rule: 'button-name',
     target: /^\.btn-outline-secondary$/,
     issue: 'KI-013',
-    link: `${KNOWN_ISSUES}#ki-013`,
+    link: `${KNOWN_ISSUES}#ki-013 (https://github.com/achaouch/agentic-playwright-bdd/issues/12)`,
   },
 ];

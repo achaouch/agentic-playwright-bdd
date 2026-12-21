@@ -20,7 +20,7 @@ Feature: Product search
 
   # KNOWN DEFECT KI-009 — a multi-word search containing a word shorter than three letters
   # finds nothing ("a hammer" lists no hammer). Kept visible as @fixme until fixed.
-  # Details and evidence: docs/KNOWN_ISSUES.md#ki-009
+  # Details and evidence: docs/KNOWN_ISSUES.md#ki-009 — tracked in https://github.com/achaouch/agentic-playwright-bdd/issues/13
   @regression @fixme
   Scenario: A search containing a short word still finds the matching products
     When they search the catalog for "a hammer"

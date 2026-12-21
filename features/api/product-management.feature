@@ -48,7 +48,7 @@ Feature: Product management API
 
   # KNOWN DEFECT KI-005 — POST and PUT /products accept requests without any token:
   # anyone can publish or change products. Kept visible as @fixme until fixed.
-  # Details and evidence: docs/KNOWN_ISSUES.md#ki-005
+  # Details and evidence: docs/KNOWN_ISSUES.md#ki-005 — tracked in https://github.com/achaouch/agentic-playwright-bdd/issues/5
   @regression @fixme
   Scenario: An anonymous client cannot publish a product
     When an anonymous client publishes a new product
@@ -62,14 +62,14 @@ Feature: Product management API
     Then the request is rejected as unauthenticated
 
   # KNOWN DEFECT KI-006 — a negative price is accepted and the product is published.
-  # Details and evidence: docs/KNOWN_ISSUES.md#ki-006
+  # Details and evidence: docs/KNOWN_ISSUES.md#ki-006 — tracked in https://github.com/achaouch/agentic-playwright-bdd/issues/6
   @as-admin @regression @fixme
   Scenario: Publishing a product with a negative price is refused
     When the administrator publishes a product priced "-5"
     Then the request is refused with validation errors on "price"
 
   # KNOWN DEFECT KI-007 — an unknown category id makes the API fail with HTTP 500.
-  # Details and evidence: docs/KNOWN_ISSUES.md#ki-007
+  # Details and evidence: docs/KNOWN_ISSUES.md#ki-007 — tracked in https://github.com/achaouch/agentic-playwright-bdd/issues/7
   @as-admin @regression @fixme
   Scenario: Publishing a product in an unknown category is refused
     When the administrator publishes a product in a category that does not exist

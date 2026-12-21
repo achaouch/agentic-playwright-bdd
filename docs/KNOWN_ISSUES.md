@@ -143,7 +143,7 @@ Run the full suite on CI against a self-hosted Toolshop started with the officia
 
 - **Found:** 2026-12-21, while designing the product management API suite
 - **Severity:** Critical — security: anyone can alter the catalog (names, prices)
-- **GitHub issue:** _to be opened_
+- **GitHub issue:** [#5](https://github.com/achaouch/agentic-playwright-bdd/issues/5)
 
 | Request (no `Authorization` header)    | Expected | Actual                          |
 | -------------------------------------- | -------- | ------------------------------- |
@@ -164,7 +164,7 @@ Scenarios: _An anonymous client cannot publish a product_, _... cannot change a 
 
 - **Found:** 2026-12-21, by the product management API suite
 - **Severity:** Major — invalid data reaches the catalog and orders
-- **GitHub issue:** _to be opened_
+- **GitHub issue:** [#6](https://github.com/achaouch/agentic-playwright-bdd/issues/6)
 
 `POST /products` with `"price": -5` answers **201** and publishes the product. A non-numeric
 price is correctly refused (422, `price` error), so only the range is unchecked.
@@ -178,7 +178,7 @@ Scenario: _Publishing a product with a negative price is refused_.
 
 - **Found:** 2026-12-21, by the product management API suite
 - **Severity:** Minor — wrong status and leaked server error for a client mistake
-- **GitHub issue:** _to be opened_
+- **GitHub issue:** [#7](https://github.com/achaouch/agentic-playwright-bdd/issues/7)
 
 `POST /products` with a well-formed but unknown `category_id` answers
 **500** `{"message": "Something went wrong"}` instead of 422 with a `category_id` error.
@@ -192,7 +192,7 @@ Scenario: _Publishing a product in an unknown category is refused_.
 
 - **Found:** 2026-12-21, by the zod contracts of the API suite
 - **Severity:** Minor — API consistency / contract
-- **GitHub issue:** _to be opened_
+- **GitHub issue:** [#8](https://github.com/achaouch/agentic-playwright-bdd/issues/8)
 
 - Validation errors come in two shapes: a bare `{ field: [messages] }` map
   (`/users/register`, `/products`) and `{ message, errors: { field: [messages] } }` (`/carts`).
@@ -210,7 +210,7 @@ Scenario: _Publishing a product in an unknown category is refused_.
 
 - **Found:** 2026-12-21, while building the hybrid "published product" scenario
 - **Severity:** Major — realistic queries such as "a hammer" return no result
-- **GitHub issue:** _to be opened_
+- **GitHub issue:** [#13](https://github.com/achaouch/agentic-playwright-bdd/issues/13)
 
 | `GET /products/search?q=` | Results                                     |
 | ------------------------- | ------------------------------------------- |
@@ -233,7 +233,7 @@ words (`buildProductName`) so that other scenarios are not affected by this defe
 
 - **Found:** 2026-12-21, while building the hybrid "published product" scenario
 - **Severity:** Minor — usability: the shopper gets no feedback
-- **GitHub issue:** _to be opened_
+- **GitHub issue:** [#9](https://github.com/achaouch/agentic-playwright-bdd/issues/9)
 
 With 41 characters or more in the storefront search box, clicking **Search** does nothing:
 no request is sent and no message is shown (40 characters work). Product names can be long,
@@ -249,7 +249,7 @@ within 40 characters (`STOREFRONT_SEARCH_MAX_LENGTH`).
 
 - **Found:** 2026-12-21, by the axe-core audit (`@a11y`)
 - **Severity:** Serious (axe) — WCAG 2.1 — 2.5.3 Label in Name
-- **GitHub issue:** _to be opened_
+- **GitHub issue:** [#10](https://github.com/achaouch/agentic-playwright-bdd/issues/10)
 
 The language selector (`#language`, every page) and the cart link
 (`a[data-test="nav-cart"]`, once the cart holds products) have an accessible name that does
@@ -263,7 +263,7 @@ not contain their visible text: speech-recognition users cannot activate them by
 
 - **Found:** 2026-12-21, by the axe-core audit (`@a11y`)
 - **Severity:** Serious (axe) — WCAG 2.1 — 1.3.1 Info and Relationships
-- **GitHub issue:** _to be opened_
+- **GitHub issue:** [#11](https://github.com/achaouch/agentic-playwright-bdd/issues/11)
 
 On the storefront, the `<ul>` of the category filters directly contains elements other than
 `<li>`: screen readers announce a wrong list structure (`.checkbox > ul`).
@@ -276,7 +276,7 @@ On the storefront, the `<ul>` of the category filters directly contains elements
 
 - **Found:** 2026-12-21, by the axe-core audit (`@a11y`)
 - **Severity:** Critical (axe) — WCAG 2.1 — 4.1.2 Name, Role, Value
-- **GitHub issue:** _to be opened_
+- **GitHub issue:** [#12](https://github.com/achaouch/agentic-playwright-bdd/issues/12)
 
 On the sign-in page, the button showing the password (`.btn-outline-secondary`) is an icon
 without text or `aria-label`: screen readers announce an unnamed "button".
