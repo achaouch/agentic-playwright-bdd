@@ -15,7 +15,6 @@ export class ProductPage extends BasePage {
   private readonly addToFavouritesButton: Locator;
   private readonly outOfStockNotice: Locator;
   private readonly notFoundMessage: Locator;
-  private readonly relatedProductTiles: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -29,33 +28,11 @@ export class ProductPage extends BasePage {
     this.addToCartButton = page.getByTestId('add-to-cart');
     this.addToFavouritesButton = page.getByTestId('add-to-favorites');
     this.outOfStockNotice = page.getByTestId('out-of-stock');
-    // Only the related products are links holding a product name on this page.
-    this.relatedProductTiles = page
-      .getByRole('link')
-      .filter({ has: page.getByTestId('product-name') });
     this.notFoundMessage = page.getByText(/not (be )?found|does not exist|no longer available/i);
   }
 
   protected override async waitUntilReady(): Promise<void> {
     await this.nameHeading.waitFor();
-  }
-
-  /**
-   * Waits until the product photo is loaded and decoded: shoppers can use the page before,
-   * but a capture would show a broken image. Fails if the photo cannot be decoded.
-   */
-  protected override async settleForCapture(): Promise<void> {
-    const photo = this.page.getByRole('figure').getByRole('img');
-    await photo.evaluate((image) => (image as HTMLImageElement).decode());
-  }
-
-  /**
-   * Masks the product name (unique per test product) and the related products (other
-   * products of the shared catalog). The capture stays the viewport: below it, the related
-   * products section grows with whatever other scenarios publish in the same category.
-   */
-  protected override dynamicAreas(): Locator[] {
-    return [this.nameHeading, this.relatedProductTiles];
   }
 
   /** Opens the detail page of the given product. */

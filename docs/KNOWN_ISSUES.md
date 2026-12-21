@@ -136,6 +136,11 @@ project authenticating through it, work on the same runners). Locally, no challe
   the screenshot and trace (no `postcode-lookup` request ever left the page). Checkout
   scenarios that open `/checkout` directly still pass on CI. That scenario carries
   `@browsing-journey`, skipped visibly by a second constraint under the same conditions.
+- **Extended 2026-12-22:** product photos (`/assets/img/products/*.avif`) are answered with
+  HTTP 403 and an HTML challenge page on CI runners, while the home banner loads (200). Seen
+  in the nightly trace and by the visual baselines workflow (`EncodingError` on the photo).
+  No functional scenario depends on photos; the product page is left out of the visual
+  regression until the self-hosted Toolshop is in place.
 - Authentication remains covered on CI by the API scenarios and by the API-based sessions
   (`@as-*` personas), which exercise the same backend without the login form.
 

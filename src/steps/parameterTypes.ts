@@ -112,7 +112,7 @@ defineParameterType({
   transformer: (token: string): InvalidToken => token as InvalidToken,
 });
 
-export const VISUAL_PAGES = ['storefront', 'product page', 'contact page'] as const;
+export const VISUAL_PAGES = ['storefront', 'contact page'] as const;
 export type VisualPage = (typeof VISUAL_PAGES)[number];
 
 /** `{visualPage}` — a page covered by the visual regression scenarios. */

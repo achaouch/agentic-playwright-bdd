@@ -27,3 +27,5 @@ change without notice.
   generate and report as skipped, with the reason.
 - A deliberate change of the demo's look fails the nightly until the baselines are
   refreshed, which is the point of the check.
+- A page the CI runners cannot render faithfully is left out rather than approved broken:
+  the product page, whose photos the hosted demo refuses to CI runners (KI-004).

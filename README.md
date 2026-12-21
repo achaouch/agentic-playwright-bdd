@@ -22,7 +22,7 @@ with `npm run demo:gif`._
 
 ## Highlights
 
-- **232 tests per run:** 49 UI scenarios × Chromium, Firefox, WebKit, mobile Chrome, 3
+- **231 tests per run:** 49 UI scenarios × Chromium, Firefox, WebKit, mobile Chrome, 2
   visual regression scenarios and 33 API scenarios; smoke on every push, full regression
   nightly on 4 shards.
 - **Declarative Gherkin, strict layers:** steps never touch locators, Page Objects never

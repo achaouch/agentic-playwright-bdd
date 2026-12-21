@@ -18,7 +18,7 @@ evidence rather than hide it.
 | Authentication & accounts  | Account takeover, data leaks, lock-outs | Sign-in/out, registration, access control (401/403), token misuse                             |
 | Product management (admin) | Catalog corruption                      | API CRUD, validation (422), authorization — found KI-005 (critical)                           |
 | Accessibility              | Excluded users, legal exposure          | axe-core WCAG 2.1 A/AA on key pages; manual review where axe is blind                         |
-| Look and layout            | Broken pages shoppers see first         | Visual regression of storefront, product page and contact page (Chromium, Linux baselines)    |
+| Look and layout            | Broken pages shoppers see first         | Visual regression of storefront and contact page (Chromium, Linux baselines)                  |
 
 Out of scope: performance and load (shared public demo), security beyond access control,
 payment providers (the demo has none).
@@ -66,22 +66,24 @@ See [`CLAUDE.md`](../CLAUDE.md) and the [architecture](ARCHITECTURE.md).
 | `@browsing-journey`                           | Storefront pages, then `/checkout` (KI-004) | Skipped visibly on CI only         |
 | `@visual`                                     | Screenshot vs approved baseline             | Nightly, Chromium, Linux only      |
 
-Per run: 49 UI scenarios × 4 browser projects + 3 visual scenarios (Chromium) + 33 API
-scenarios = **232 tests**, plus
+Per run: 49 UI scenarios × 4 browser projects + 2 visual scenarios (Chromium) + 33 API
+scenarios = **231 tests**, plus
 framework self-tests. Pushes run the smoke and API subset in a few minutes; the nightly
 regression is sharded on 4 runners and published with trends.
 
 ## Visual regression
 
-- **What:** three pages (storefront, product page, contact page) compared with approved
+- **What:** two pages (storefront, contact page) compared with approved
   screenshots by `toHaveScreenshot` in `features/visual/`, on Chromium only: the layout is
   shared by all browsers and one set of baselines stays reviewable.
 - **Masks, not tolerance:** Page Objects declare what changes independently of the page
   (`visualSnapshot()`): announcement bars, chat and live-activity widgets, footer build
-  stamp, catalog tiles, related products, the name of the test product. Everything else
-  must match within 1 % of pixels (anti-aliasing noise).
-- **Own data:** the product page shows a product the scenario publishes with a fixed
-  presentation (description, price, CO₂ rating, short unique name) and deletes afterwards.
+  stamp, catalog tiles. Everything else must match within 1 % of pixels (anti-aliasing
+  noise).
+- **No product page yet:** on CI runners the hosted demo answers product photos with HTTP
+  403 (Cloudflare, [KI-004](KNOWN_ISSUES.md#ki-004)), so the page never renders as shoppers
+  see it there. Approving a broken image as baseline was rejected; the product page joins
+  with the self-hosted Toolshop (exit plan of KI-004).
 - **Linux baselines:** fonts render differently per OS, so `visual-baselines/` holds Linux
   renders only and the scenarios are skipped visibly elsewhere (declared constraint). To
   refresh them: run the **Update visual baselines** workflow, review the images of its
