@@ -24,7 +24,7 @@ Feature: Accessibility of key pages
     And the shopper opens their cart
     Then the page has no accessibility violations beyond the known issues
 
-  @regression @as-customer
+  @regression @as-new-customer
   Scenario: The account page is accessible
     Given the customer is on their account page
     Then the page has no accessibility violations beyond the known issues

@@ -10,21 +10,22 @@ Known accessibility violations are not `@fixme`: the audit keeps running and fai
 new violation, while known ones are listed in the report of each scenario
 (`src/a11y/knownViolations.ts`). Remove an entry once its issue is fixed.
 
-| ID                                                                                   | Area           | Status | Scenario                                                          |
-| ------------------------------------------------------------------------------------ | -------------- | ------ | ----------------------------------------------------------------- |
-| [KI-001](#ki-001--house-number-lost-at-registration)                                 | Registration   | Open   | `features/auth/registration.feature` — address stored completely  |
-| [KI-002](#ki-002--cart-remove-control-has-no-accessible-name)                        | Cart / a11y    | Open   | Worked around in `src/components/CartLine.ts`                     |
-| [KI-003](#ki-003--embedded-category-shape-differs-between-product-endpoints)         | API contract   | Open   | Tolerated in `src/api/schemas/product.schema.ts`                  |
-| [KI-004](#ki-004--bot-challenge-on-auth-pages-of-the-hosted-demo-ci-only)            | Environment    | Open   | `@auth-form` scenarios skipped on CI against the hosted demo      |
-| [KI-005](#ki-005--products-can-be-created-and-changed-without-authentication)        | API security   | Open   | `features/api/product-management.feature` — anonymous client (×2) |
-| [KI-006](#ki-006--a-negative-price-is-accepted)                                      | API validation | Open   | `features/api/product-management.feature` — negative price        |
-| [KI-007](#ki-007--an-unknown-category-makes-product-creation-fail-with-http-500)     | API validation | Open   | `features/api/product-management.feature` — unknown category      |
-| [KI-008](#ki-008--write-endpoints-answer-with-inconsistent-shapes)                   | API contract   | Open   | Tolerated in `src/api/schemas` (common, product)                  |
-| [KI-009](#ki-009--multi-word-searches-containing-a-short-word-find-nothing)          | Search         | Open   | `features/catalog/search.feature` — short word                    |
-| [KI-010](#ki-010--search-box-silently-ignores-queries-over-40-characters)            | Search / UX    | Open   | Not automated (expected behaviour to be decided)                  |
-| [KI-011](#ki-011--visible-label-missing-from-the-accessible-name-of-header-controls) | a11y           | Open   | Known violation in `src/a11y/knownViolations.ts`                  |
-| [KI-012](#ki-012--filter-lists-contain-non-list-items)                               | a11y           | Open   | Known violation in `src/a11y/knownViolations.ts`                  |
-| [KI-013](#ki-013--password-visibility-toggle-has-no-accessible-name)                 | a11y           | Open   | Known violation in `src/a11y/knownViolations.ts`                  |
+| ID                                                                                   | Area           | Status | Scenario                                                            |
+| ------------------------------------------------------------------------------------ | -------------- | ------ | ------------------------------------------------------------------- |
+| [KI-001](#ki-001--house-number-lost-at-registration)                                 | Registration   | Open   | `features/auth/registration.feature` — address stored completely    |
+| [KI-002](#ki-002--cart-remove-control-has-no-accessible-name)                        | Cart / a11y    | Open   | Worked around in `src/components/CartLine.ts`                       |
+| [KI-003](#ki-003--embedded-category-shape-differs-between-product-endpoints)         | API contract   | Open   | Tolerated in `src/api/schemas/product.schema.ts`                    |
+| [KI-004](#ki-004--bot-challenge-on-auth-pages-of-the-hosted-demo-ci-only)            | Environment    | Open   | `@auth-form` scenarios skipped on CI against the hosted demo        |
+| [KI-005](#ki-005--products-can-be-created-and-changed-without-authentication)        | API security   | Open   | `features/api/product-management.feature` — anonymous client (×2)   |
+| [KI-006](#ki-006--a-negative-price-is-accepted)                                      | API validation | Open   | `features/api/product-management.feature` — negative price          |
+| [KI-007](#ki-007--an-unknown-category-makes-product-creation-fail-with-http-500)     | API validation | Open   | `features/api/product-management.feature` — unknown category        |
+| [KI-008](#ki-008--write-endpoints-answer-with-inconsistent-shapes)                   | API contract   | Open   | Tolerated in `src/api/schemas` (common, product)                    |
+| [KI-009](#ki-009--multi-word-searches-containing-a-short-word-find-nothing)          | Search         | Open   | `features/catalog/search.feature` — short word                      |
+| [KI-010](#ki-010--search-box-silently-ignores-queries-over-40-characters)            | Search / UX    | Open   | Not automated (expected behaviour to be decided)                    |
+| [KI-011](#ki-011--visible-label-missing-from-the-accessible-name-of-header-controls) | a11y           | Open   | Known violation in `src/a11y/knownViolations.ts`                    |
+| [KI-012](#ki-012--filter-lists-contain-non-list-items)                               | a11y           | Open   | Known violation in `src/a11y/knownViolations.ts`                    |
+| [KI-013](#ki-013--password-visibility-toggle-has-no-accessible-name)                 | a11y           | Open   | Known violation in `src/a11y/knownViolations.ts`                    |
+| [KI-014](#ki-014--public-demo-accounts-can-be-locked-by-anyone)                      | Environment    | Open   | Shared-account scenarios fail with an explicit message while locked |
 
 ---
 
@@ -280,3 +281,32 @@ On the storefront, the `<ul>` of the category filters directly contains elements
 
 On the sign-in page, the button showing the password (`.btn-outline-secondary`) is an icon
 without text or `aria-label`: screen readers announce an unnamed "button".
+
+---
+
+<a id="ki-014"></a>
+
+## KI-014 — Public demo accounts can be locked by anyone
+
+- **Found:** 2026-12-21, CI run of commit `a29c3cb`
+- **Type:** Environment constraint — not a defect of the application under test
+- **GitHub issue:** _to be opened_
+
+The shared accounts documented on the demo site are public: three wrong passwords from
+anyone lock them (HTTP 423, _"Account locked, too many failed attempts"_) until the demo
+database is reset. On 2026-12-21 `customer@…` was locked by a third party: the suite never
+submits a wrong password for a shared account (refusal scenarios use throwaway accounts).
+
+### Decision
+
+- Only scenarios whose subject is a documented account use one (`the {role} account
+exists`, `@as-customer`, `@as-admin`); others use a fresh account (`@as-new-customer`).
+- A locked account no longer blocks the run: its setup is reported as skipped with the
+  reason, and only the scenarios needing it fail, with `SharedAccountLockedError` pointing
+  here. No retry or workaround hides the condition.
+- Verified while `customer@…` was locked: 217 passed, 8 failed (the 2 scenarios using that
+  account, on 4 browsers), all with the explicit message.
+
+### Exit plan
+
+Same as KI-004: a self-hosted Toolshop in CI, where accounts are not shared.

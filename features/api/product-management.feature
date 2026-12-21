@@ -35,7 +35,7 @@ Feature: Product management API
     When the administrator publishes a product priced "abc"
     Then the request is refused with validation errors on "price"
 
-  @as-customer @regression
+  @as-new-customer @regression
   Scenario: A customer cannot withdraw a product
     Given a product has been published
     When the customer tries to delete it

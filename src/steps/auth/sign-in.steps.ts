@@ -17,9 +17,9 @@ const ATTEMPTS: Record<SignInAttempt, (actor: Actor) => { email: string; passwor
   'an empty password': ({ email }) => ({ email, password: '' }),
 };
 
-Given('the {role} account exists', async ({ api, ctx }, role: UserRole) => {
+Given('the {role} account exists', async ({ api, sharedSessions, ctx }, role: UserRole) => {
   const credentials = config.credentials(role);
-  const { access_token: token } = await (await api.users.login(credentials)).data(200);
+  const token = await sharedSessions.tokenFor(role);
   const profile = await (await api.as(token).users.me()).data(200);
   ctx.set('actor', { ...credentials, fullName: `${profile.first_name} ${profile.last_name}` });
 });
