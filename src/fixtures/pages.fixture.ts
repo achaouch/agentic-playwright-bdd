@@ -5,6 +5,7 @@ import { AccountPage } from '@pages/AccountPage';
 import { AdminDashboardPage } from '@pages/AdminDashboardPage';
 import { CartPage } from '@pages/CartPage';
 import { CheckoutPage } from '@pages/CheckoutPage';
+import { ContactPage } from '@pages/ContactPage';
 import { HomePage } from '@pages/HomePage';
 import { LoginPage } from '@pages/LoginPage';
 import { ProductPage } from '@pages/ProductPage';
@@ -22,6 +23,7 @@ export interface PageFixtures {
   productPage: ProductPage;
   cartPage: CartPage;
   checkoutPage: CheckoutPage;
+  contactPage: ContactPage;
   /** axe-core audit of whatever page is currently displayed. */
   accessibility: AccessibilityAudit;
 }
@@ -44,6 +46,9 @@ export const pagesTest = base.extend<PageFixtures>({
   },
   adminDashboardPage: async ({ page }, use) => {
     await use(new AdminDashboardPage(page));
+  },
+  contactPage: async ({ page }, use) => {
+    await use(new ContactPage(page));
   },
   productPage: async ({ page }, use) => {
     await use(new ProductPage(page));

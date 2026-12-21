@@ -33,8 +33,8 @@ Everything committed is in English.
   `@as-admin` only when the scenario is about the documented shared account.
 - Products created by a scenario go through the `managedProducts` fixture (deleted
   afterwards). Never leave data on the shared demo.
-- Tags: one of `@smoke` / `@regression`, plus `@critical`, `@e2e`, `@api`, `@a11y` and a
-  domain tag (`@auth`, `@catalog`, `@cart`, `@checkout`).
+- Tags: one of `@smoke` / `@regression`, plus `@critical`, `@e2e`, `@api`, `@a11y`,
+  `@visual` and a domain tag (`@auth`, `@catalog`, `@cart`, `@checkout`).
 - Never hide a failure. A product defect → `@fixme` with a comment linking
   `docs/KNOWN_ISSUES.md#ki-xxx` and its GitHub issue, after confirming the scenario fails
   for that reason. An environment limit → declared constraint (`src/config/constraints.ts`).

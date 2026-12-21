@@ -8,3 +8,4 @@
 | [004](004-never-hide-failures.md)              | Never hide a failure                              |
 | [005](005-reporting-allure-and-pages.md)       | Playwright HTML + Allure 3 on GitHub Pages        |
 | [006](006-ai-agents-under-guardrails.md)       | AI agents under written guardrails                |
+| [007](007-visual-baselines-rendered-on-ci.md)  | Visual baselines rendered on CI, approved by hand |

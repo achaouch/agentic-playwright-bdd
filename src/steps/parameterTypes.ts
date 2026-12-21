@@ -111,3 +111,13 @@ defineParameterType({
   regexp: new RegExp(INVALID_TOKENS.join('|')),
   transformer: (token: string): InvalidToken => token as InvalidToken,
 });
+
+export const VISUAL_PAGES = ['storefront', 'product page', 'contact page'] as const;
+export type VisualPage = (typeof VISUAL_PAGES)[number];
+
+/** `{visualPage}` — a page covered by the visual regression scenarios. */
+defineParameterType({
+  name: 'visualPage',
+  regexp: new RegExp(VISUAL_PAGES.join('|')),
+  transformer: (page: string): VisualPage => page as VisualPage,
+});

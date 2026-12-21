@@ -21,19 +21,19 @@ flowchart TB
   U["src/utils<br/>money, jwt, collections, unique ids"] -.-> P & A & S
 ```
 
-| Folder            | Responsibility                                                                                   |
-| ----------------- | ------------------------------------------------------------------------------------------------ |
-| `features/`       | Declarative scenarios grouped by domain (`auth`, `catalog`, `cart`, `checkout`, `api`, `a11y`)   |
-| `src/steps/`      | One file per domain; custom parameter types in `parameterTypes.ts` fail typos at generation time |
-| `src/fixtures/`   | Merged into a single `test` (`src/fixtures/index.ts`) from which `Given/When/Then` are created   |
-| `src/pages/`      | One class per page (`BasePage`: `open()`, `isCurrent()`, header, toast)                          |
-| `src/components/` | Reusable parts: header, product card, cart line, address form, toast                             |
-| `src/api/`        | `ToolshopApi` facade (`.as(token)`), one client per resource, `ApiResponse` with `data(status)`  |
-| `src/data/`       | Factories seeded by `FAKER_SEED`, unique values from `randomUUID` (parallel-safe)                |
-| `src/config/`     | Environment loading and validation, declared environment constraints (KI-004)                    |
-| `tests/setup/`    | `setup` project: signs shared accounts in through the API and saves their `storageState`         |
-| `tests/unit/`     | Self-tests of the framework (config, factories, utils, classification) — no browser              |
-| `tests/agents/`   | Seed of the Playwright Test Agents, only loaded with `PLAYWRIGHT_AGENTS=1`                       |
+| Folder            | Responsibility                                                                                           |
+| ----------------- | -------------------------------------------------------------------------------------------------------- |
+| `features/`       | Declarative scenarios grouped by domain (`auth`, `catalog`, `cart`, `checkout`, `api`, `a11y`, `visual`) |
+| `src/steps/`      | One file per domain; custom parameter types in `parameterTypes.ts` fail typos at generation time         |
+| `src/fixtures/`   | Merged into a single `test` (`src/fixtures/index.ts`) from which `Given/When/Then` are created           |
+| `src/pages/`      | One class per page (`BasePage`: `open()`, `isCurrent()`, header, toast)                                  |
+| `src/components/` | Reusable parts: header, product card, cart line, address form, toast                                     |
+| `src/api/`        | `ToolshopApi` facade (`.as(token)`), one client per resource, `ApiResponse` with `data(status)`          |
+| `src/data/`       | Factories seeded by `FAKER_SEED`, unique values from `randomUUID` (parallel-safe)                        |
+| `src/config/`     | Environment loading and validation, declared environment constraints (KI-004)                            |
+| `tests/setup/`    | `setup` project: signs shared accounts in through the API and saves their `storageState`                 |
+| `tests/unit/`     | Self-tests of the framework (config, factories, utils, classification) — no browser                      |
+| `tests/agents/`   | Seed of the Playwright Test Agents, only loaded with `PLAYWRIGHT_AGENTS=1`                               |
 
 ## Fixtures
 

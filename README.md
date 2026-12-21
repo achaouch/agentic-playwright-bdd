@@ -17,8 +17,9 @@ a REST API ([api.practicesoftwaretesting.com](https://api.practicesoftwaretestin
 
 ## Highlights
 
-- **229 tests per run:** 49 UI scenarios × Chromium, Firefox, WebKit, mobile Chrome, plus
-  33 API scenarios; smoke on every push, full regression nightly on 4 shards.
+- **232 tests per run:** 49 UI scenarios × Chromium, Firefox, WebKit, mobile Chrome, 3
+  visual regression scenarios and 33 API scenarios; smoke on every push, full regression
+  nightly on 4 shards.
 - **Declarative Gherkin, strict layers:** steps never touch locators, Page Objects never
   assert — enforced by ESLint, not by convention.
 - **API-first:** sessions, carts and products are created through the API; the API is also
@@ -63,7 +64,7 @@ Details: [ARCHITECTURE.md](docs/ARCHITECTURE.md) — layers, fixtures, projects,
 ## Test strategy in short
 
 Risk-based coverage of checkout (`@critical`), cart, catalog, accounts, product
-administration and accessibility; API-first setup; UI checked against the API; one
+administration, accessibility and visual regression (masked dynamic areas); API-first setup; UI checked against the API; one
 behaviour per scenario; no fixed waits; retries on CI only to detect flakiness.
 Full version: [TEST_STRATEGY.md](docs/TEST_STRATEGY.md).
 
@@ -106,7 +107,7 @@ npx bddgen && npx playwright test --grep "@checkout" --grep-invert "@fixme"
 npx bddgen && npx playwright test -g "The cart shows each line and the total" --project=webkit
 ```
 
-Tags: `@smoke` `@regression` `@critical` `@e2e` `@api` `@a11y` · domains `@auth` `@catalog`
+Tags: `@smoke` `@regression` `@critical` `@e2e` `@api` `@a11y` `@visual` · domains `@auth` `@catalog`
 `@cart` `@checkout` · personas `@as-new-customer` `@as-customer` `@as-admin` · `@fixme`
 (known defect) · `@auth-form` / `@browsing-journey` (skipped on CI,
 KI-004).
@@ -148,7 +149,6 @@ accessibility violations (KI-011 to KI-013).
 
 - Self-hosted Toolshop (`docker compose`) in CI, to run `@auth-form` and `@browsing-journey` scenarios and avoid
   shared-account lock-outs (exit plan of KI-004 and KI-014).
-- Visual regression with `toHaveScreenshot` and masks on dynamic areas.
 - Rental products and related products (deferred from the Planner review).
 - Allure quality gate and Slack summary of the nightly run.
 

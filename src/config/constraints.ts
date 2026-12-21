@@ -39,6 +39,14 @@ export const ENVIRONMENT_CONSTRAINTS: readonly EnvironmentConstraint[] = [
       `locally and against a self-hosted Toolshop. ${KI_004}`,
     appliesTo: onCIAgainstHostedDemo,
   },
+  {
+    tag: '@visual',
+    reason:
+      'Visual baselines are Linux renders (fonts and anti-aliasing differ per OS): compared ' +
+      'on Linux only, i.e. on CI. To refresh them, run the "Update visual baselines" ' +
+      'workflow. See docs/TEST_STRATEGY.md#visual-regression',
+    appliesTo: (config) => config.platform !== 'linux',
+  },
 ];
 
 /** The constraint preventing a scenario with these tags from running, if any. */

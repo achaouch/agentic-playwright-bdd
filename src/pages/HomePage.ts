@@ -39,6 +39,11 @@ export class HomePage extends BasePage {
     await this.productTiles.first().waitFor();
   }
 
+  /** The product grid shows the shared, mutable catalog: its tiles are masked. */
+  protected override dynamicAreas(): Locator[] {
+    return [this.productTiles];
+  }
+
   /** Product tiles of the current page, exposed for web-first assertions. */
   get products(): Locator {
     return this.productTiles;

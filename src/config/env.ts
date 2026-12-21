@@ -40,6 +40,8 @@ export interface TestConfig {
   readonly baseUrl: string;
   readonly apiUrl: string;
   readonly isCI: boolean;
+  /** Operating system of the run (screenshots are compared against same-OS baselines). */
+  readonly platform: NodeJS.Platform;
   /** Fixed seed to reproduce generated test data; random when undefined. */
   readonly fakerSeed: number | undefined;
   /**
@@ -60,7 +62,7 @@ function parseEnv(source: Readonly<Record<string, string | undefined>>): RawEnv 
   return result.data;
 }
 
-function buildConfig(raw: RawEnv): TestConfig {
+function buildConfig(raw: RawEnv, platform: NodeJS.Platform): TestConfig {
   const target = ENVIRONMENTS[raw.TEST_ENV];
   const accounts: Record<UserRole, { email?: string | undefined; password?: string | undefined }> =
     {
@@ -74,6 +76,7 @@ function buildConfig(raw: RawEnv): TestConfig {
     baseUrl: raw.BASE_URL ?? target.baseUrl,
     apiUrl: raw.API_URL ?? target.apiUrl,
     isCI: raw.CI,
+    platform,
     fakerSeed: raw.FAKER_SEED,
     credentials(role: UserRole): Credentials {
       const { email, password } = accounts[role];
@@ -93,8 +96,11 @@ function buildConfig(raw: RawEnv): TestConfig {
  * Builds a validated configuration from a set of environment variables.
  * Exposed for unit tests; runtime code should use {@link config}.
  */
-export function loadConfig(source: Readonly<Record<string, string | undefined>>): TestConfig {
-  return buildConfig(parseEnv(source));
+export function loadConfig(
+  source: Readonly<Record<string, string | undefined>>,
+  platform: NodeJS.Platform = process.platform,
+): TestConfig {
+  return buildConfig(parseEnv(source), platform);
 }
 
 /** Validated, immutable test configuration. Single source of truth for URLs and accounts. */

@@ -1,0 +1,59 @@
+name: Update visual baselines
+
+# Renders the @visual screenshots on the same Linux runner image as the nightly, where they
+# are compared, and uploads them as an artifact. Baselines are approved by a human: review
+# the images, copy them into visual-baselines/ and commit them (docs/TEST_STRATEGY.md).
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: visual-baselines
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CI: true
+  TEST_ENV: prod
+  # The product page scenario publishes (and deletes) a product as administrator.
+  ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+  ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+  CUSTOMER_EMAIL: ${{ secrets.CUSTOMER_EMAIL }}
+  CUSTOMER_PASSWORD: ${{ secrets.CUSTOMER_PASSWORD }}
+
+jobs:
+  render:
+    name: Render @visual baselines (chromium, Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Generate BDD specs
+        run: npx bddgen
+      - name: Render baselines
+        run: npx playwright test --grep @visual --project=chromium --update-snapshots=all
+
+      - name: Upload baselines
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-baselines
+          path: visual-baselines/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-baselines-report
+          path: playwright-report/
+          retention-days: 7

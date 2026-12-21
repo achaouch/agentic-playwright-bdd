@@ -2,6 +2,16 @@ import type { Locator, Page } from '@playwright/test';
 import { Header } from '@components/Header';
 import { Toast } from '@components/Toast';
 
+/** What a visual check of a page captures (see {@link BasePage.visualSnapshot}). */
+export interface VisualSnapshot {
+  /** Page to capture. */
+  readonly page: Page;
+  /** Whether to capture the whole scrollable page rather than the viewport. */
+  readonly fullPage: boolean;
+  /** Areas painted over: their content changes independently of the page under test. */
+  readonly mask: Locator[];
+}
+
 /**
  * Common behaviour shared by every Page Object.
  *
@@ -24,6 +34,42 @@ export abstract class BasePage {
     this.header = new Header(page);
     this.toast = new Toast(page);
     this.heading = page.getByTestId('page-title');
+  }
+
+  /**
+   * The page as a visual check captures it. Areas whose content the demo changes on its
+   * own (announcement bars, live widgets, build stamp) or that hold shared catalog data
+   * are masked, so that only the layout and the static content of the page are compared.
+   */
+  visualSnapshot(): VisualSnapshot {
+    return {
+      page: this.page,
+      fullPage: this.capturesFullPage,
+      mask: [...this.sharedDynamicAreas(), ...this.dynamicAreas()],
+    };
+  }
+
+  /** Whether {@link visualSnapshot} covers the whole page; the viewport by default. */
+  protected readonly capturesFullPage: boolean = false;
+
+  /** Page-specific areas to mask in {@link visualSnapshot}; pages override it. */
+  protected dynamicAreas(): Locator[] {
+    return [];
+  }
+
+  /** Areas of the shop layout that change independently of any page. */
+  private sharedDynamicAreas(): Locator[] {
+    return [
+      // Announcement bars at the top of every page, edited by the demo owner.
+      this.page.getByTestId('notification-bar'),
+      this.page.getByText('Practice Black Box Testing & Bug Hunting'),
+      this.page.getByTestId('course-promo'),
+      // Floating chat and live-activity widgets.
+      this.page.getByTestId('chat-toggle'),
+      this.page.getByTestId('live-activity-toggle'),
+      // Footer build stamp ("v2.5 | Built 2026-12-14 | Angular 20.0.5"), new on each deployment.
+      this.page.getByText(/Built \d{4}-\d{2}-\d{2}/),
+    ];
   }
 
   /** Navigates to the page and waits until it is ready for interaction. */

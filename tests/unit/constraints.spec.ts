@@ -32,4 +32,10 @@ test.describe('config: environment constraints', () => {
       blockingConstraint(['@auth-form'], loadConfig({ CI: 'true', TEST_ENV: 'local' })),
     ).toBeUndefined();
   });
+
+  test('compares @visual scenarios on Linux only, with a reason', () => {
+    const onMac = blockingConstraint(['@visual'], loadConfig({}, 'darwin'));
+    expect(onMac?.reason).toMatch(/Linux renders.*Update visual baselines/);
+    expect(blockingConstraint(['@visual'], loadConfig({ CI: 'true' }, 'linux'))).toBeUndefined();
+  });
 });

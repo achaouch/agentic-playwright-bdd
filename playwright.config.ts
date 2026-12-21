@@ -15,6 +15,8 @@ const bddTestDir = defineBddConfig({
 
 /** API scenarios need no browser: run them once, not once per browser. */
 const API_TAG = /@api(\s|$)/;
+/** Visual baselines are approved for one browser (chromium): other browsers skip them. */
+const VISUAL_TAG = /@visual(\s|$)/;
 
 /**
  * Set by `.mcp.json` for the Playwright Test Agents (planner, generator, healer) only: adds
@@ -31,7 +33,13 @@ export default defineConfig({
   // Agents drive the tests interactively on a developer machine: one worker keeps it cool.
   ...(forAgents && { workers: 1 }),
   timeout: 30_000,
-  expect: { timeout: 7_000 },
+  expect: {
+    timeout: 7_000,
+    // Anti-aliasing differs slightly between runs; a real regression moves far more pixels.
+    toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled', caret: 'hide' },
+  },
+  // Baselines live outside the generated specs, per project and OS (rendering is OS-specific).
+  snapshotPathTemplate: 'visual-baselines/{testFileDir}/{arg}-{projectName}-{platform}{ext}',
   reporter: [
     ['list'],
     ['html', { open: 'never' }],
@@ -84,19 +92,19 @@ export default defineConfig({
     },
     {
       name: 'firefox',
-      grepInvert: API_TAG,
+      grepInvert: [API_TAG, VISUAL_TAG],
       dependencies: ['setup'],
       use: { ...devices['Desktop Firefox'] },
     },
     {
       name: 'webkit',
-      grepInvert: API_TAG,
+      grepInvert: [API_TAG, VISUAL_TAG],
       dependencies: ['setup'],
       use: { ...devices['Desktop Safari'] },
     },
     {
       name: 'mobile-chrome',
-      grepInvert: API_TAG,
+      grepInvert: [API_TAG, VISUAL_TAG],
       dependencies: ['setup'],
       use: { ...devices['Pixel 7'] },
     },
