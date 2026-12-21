@@ -26,6 +26,8 @@ new violation, while known ones are listed in the report of each scenario
 | [KI-012](#ki-012--filter-lists-contain-non-list-items)                               | a11y           | Open   | Known violation in `src/a11y/knownViolations.ts`                    |
 | [KI-013](#ki-013--password-visibility-toggle-has-no-accessible-name)                 | a11y           | Open   | Known violation in `src/a11y/knownViolations.ts`                    |
 | [KI-014](#ki-014--public-demo-accounts-can-be-locked-by-anyone)                      | Environment    | Open   | Shared-account scenarios fail with an explicit message while locked |
+| [KI-015](#ki-015--rental-machines-are-filed-under-the-drill-category)                | Catalog data   | Open   | Not automated (data, see section)                                   |
+| [KI-016](#ki-016--an-unknown-product-shows-an-empty-page)                            | Product page   | Open   | `features/catalog/product-details.feature` — product does not exist |
 
 ---
 
@@ -310,3 +312,32 @@ exists`, `@as-customer`, `@as-admin`); others use a fresh account (`@as-new-cust
 ### Exit plan
 
 Same as KI-004: a self-hosted Toolshop in CI, where accounts are not shared.
+
+---
+
+<a id="ki-015"></a>
+
+## KI-015 — Rental machines are filed under the "Drill" category
+
+- **Found:** 2026-12-21, by the Planner agent (suspected defect SD-1), confirmed by API
+- **Severity:** Minor — catalog data: wrong breadcrumb/label, wrong category filter results
+- **GitHub issue:** _to be opened_
+
+The three rental products (Excavator, Bulldozer, Crane) have `category.name = "Drill"` in
+`GET /products?is_rental=true`, and the product page shows "Drill" as their category.
+Not automated: asserting a "correct" category would encode a guess about intended data.
+
+---
+
+<a id="ki-016"></a>
+
+## KI-016 — An unknown product shows an empty page
+
+- **Found:** 2026-12-21, by the Planner agent (suspected defect SD-2), confirmed manually
+- **Severity:** Minor — usability: dead end without explanation (shared or stale links)
+- **GitHub issue:** _to be opened_
+
+`/product/<well-formed unknown id>`: the API answers 404 `{"message": "Requested item not
+found"}`, but the page only shows a "Related products" heading — no message, no redirect.
+Scenario: _Opening a product that does not exist is explained_ (run without `@fixme`: fails
+because no "not found" message is visible).

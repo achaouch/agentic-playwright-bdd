@@ -33,3 +33,5 @@ allure-report/
 tests/agents/drafts/
 # Claude Code personal settings
 .claude/settings.local.json
+# Playwright MCP server snapshots (agent sessions)
+.playwright-mcp/

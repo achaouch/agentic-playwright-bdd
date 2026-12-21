@@ -7,3 +7,7 @@ allure-results
 allure-report
 .auth
 package-lock.json
+
+# Agent outputs are kept verbatim (see docs/AI_AGENTS_WORKFLOW.md)
+specs/
+.playwright-mcp/

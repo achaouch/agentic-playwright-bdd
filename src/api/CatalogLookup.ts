@@ -49,6 +49,19 @@ export class CatalogLookup {
     return found.slice(0, count);
   }
 
+  /**
+   * A product that is out of stock (not a rental, not a location offer), from the first
+   * catalog pages. @throws when the catalog currently has none.
+   */
+  async outOfStockProduct(): Promise<Product> {
+    for (let page = 1; page <= 3; page++) {
+      const products = await this.page({ page, sort: 'name,asc' });
+      const found = products.find((p) => !p.in_stock && !p.is_rental && !p.is_location_offer);
+      if (found !== undefined) return found;
+    }
+    throw new Error('Catalog holds no out-of-stock product on its first pages');
+  }
+
   /** The first product a customer can simply buy (see {@link purchasableProducts}). */
   async purchasableProduct(): Promise<Product> {
     const [product] = await this.purchasableProducts(1);

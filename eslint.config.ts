@@ -11,6 +11,7 @@ export default defineConfig(
       'node_modules/',
       '.features-gen/',
       'tests/agents/drafts/',
+      '.playwright-mcp/',
       'playwright-report/',
       'blob-report/',
       'test-results/',

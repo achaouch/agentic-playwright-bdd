@@ -28,6 +28,8 @@ export default defineConfig({
   forbidOnly: config.isCI,
   retries: config.isCI ? 2 : 0,
   ...(config.isCI && { workers: 2 }),
+  // Agents drive the tests interactively on a developer machine: one worker keeps it cool.
+  ...(forAgents && { workers: 1 }),
   timeout: 30_000,
   expect: { timeout: 7_000 },
   reporter: config.isCI

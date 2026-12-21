@@ -82,3 +82,92 @@ flowchart LR
    contact page"_ or _"Use the playwright-test-healer agent to fix the failing scenario
    …"_.
 3. Review the output as described below before anything is committed.
+
+<a id="planner-run"></a>
+
+## Planner run — product details page (2026-12-21)
+
+**Request:** plan the tests of the product details page (signed out; checkout and `/auth/*`
+out of scope), following the project rules. **Output, unedited:**
+[`specs/product-details.plan.md`](../specs/product-details.plan.md) — 5 suites, 18 scenarios,
+plus 4 suspected defects reported in its summary (its `planner_save_plan` tool only writes
+scenarios, so they are recorded here).
+
+### Human review
+
+Every observation used was re-checked against the API or a browser before being trusted.
+
+| Plan item                                      | Decision             | Why                                                                                                             |
+| ---------------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------- |
+| 1.1 core information + 1.2 price matches API   | **Kept, merged**     | One `@smoke` scenario; expected values from the API oracle, not from the plan's examples                        |
+| 2.2–2.4 quantity bounds (0, -3, 999999 → 1/99) | **Kept, reworded**   | Scenario Outline + one scenario for the "at most 99" message; bounds verified by hand                           |
+| 3.4 favourites refused when signed out         | **Kept**             | Message verified ("Unauthorized, can not add product to your favorite list.")                                   |
+| 4.1 out-of-stock product                       | **Kept**             | Product chosen through the API (`in_stock: false`), not "Long Nose Pliers" by name                              |
+| 1.4 unknown product id → SD-2                  | **Kept as `@fixme`** | Confirmed defect → [KI-016](KNOWN_ISSUES.md#ki-016); the plan used `DOESNOTEXIST`, re-checked with a valid ULID |
+| 3.1–3.3 add to cart / badge                    | Rejected             | Already covered by `features/cart/add-to-cart.feature` and the cart API suite                                   |
+| 2.1 increase/decrease buttons, 1.3 reload, 5.3 | Rejected             | Low risk, little value over existing coverage                                                                   |
+| 4.2–4.3 rentals, 5.1–5.2 related products      | Deferred             | 4.3 and 5.2 were not verified by the agent (it said so); slider needs a dedicated design                        |
+| SD-1 rentals filed under "Drill"               | Documented           | Confirmed on all three rentals → [KI-015](KNOWN_ISSUES.md#ki-015), data issue, not automated                    |
+| SD-3 console 401 errors when signed out        | Rejected             | Expected for an anonymous visitor                                                                               |
+| SD-4 2.5 typed → 2                             | Rejected as a defect | Product decision, not automated                                                                                 |
+
+**Result:** [`features/catalog/product-details.feature`](../features/catalog/product-details.feature)
+— 6 scenarios (+1 `@fixme`), written with the `add-scenario` skill.
+
+**Observed agent issues:** it miscounted its own scenarios (announced 16, wrote 18); its
+first `planner_setup_page` call reported "seed test not found" and the tool wrote an empty
+default seed into `tests/unit/` (removed); the plan's "File:" lines propose a
+`features/product-details/` folder, while the repo groups features by domain (`catalog`).
+
+<a id="healer-runs"></a>
+
+## Healer runs (2026-12-21)
+
+Both failures were **provoked on purpose** to exercise the agent; they are not app changes.
+
+### 1 — Locator drift in a Page Object: healed
+
+Injected change in `src/pages/CartPage.ts` (breaks _The cart shows each line and the total_):
+
+```diff
+-    this.cartTotal = page.getByTestId('cart-total');
++    this.cartTotal = page.getByTestId('total-price');
+```
+
+The Healer debugged the test (`test_debug`), read the DOM at the failure
+(`<td data-test="cart-total">$160.14</td>`), and changed the Page Object back:
+
+```diff
+-    this.cartTotal = page.getByTestId('total-price');
++    this.cartTotal = page.getByTestId('cart-total');
+```
+
+No step, feature, assertion or generated spec was touched; the three other scenarios
+broken by the same drift passed again. It left the two scenarios failing with
+`SharedAccountLockedError` alone ("environment constraint, not something to heal").
+
+**Review:** fix accepted (identical to the committed code, re-run by a human). Two remarks:
+its explanation claims the attribute "was renamed in the app" — wrong, the test code had
+changed (`git diff` would have shown it; the agent has no git tool); and it ran the whole
+`chromium` project instead of the single scenario asked, which it reported itself.
+Agent runs now use one worker (`playwright.config.ts`) to keep the machine load low.
+
+### 2 — Real product defect: correctly not healed
+
+`@fixme` was removed from the KI-009 scenario (_A search containing a short word still
+finds the matching products_) and the Healer was asked to "fix" it. Its answer, summarised:
+no change made; the UI lists 0 products for "a hammer" while the API returns 6 for
+"hammer"; the two other search scenarios pass with the same Page Object, so locators are
+fine; the behaviour matches KI-009; restoring `@fixme` is a human decision.
+
+This is the behaviour the project rules ask for — the generic definition would have marked
+the test `test.fixme()` itself or adapted it until green. `@fixme` was restored by hand.
+
+## Limits and lessons
+
+- Agents are fast at exploration and at mechanical locator repair; their **explanations**
+  still need checking (wrong cause in run 1, unverified scenarios in the plan).
+- Guardrails must be written down where the agent reads them: without the "Project rules"
+  overrides, the Healer is instructed to turn red tests green by any reasonable means.
+- Plans are inputs, not tests: 8 of the 18 planned items became 6 scenarios; 2 of the 4
+  suspected defects were confirmed.
